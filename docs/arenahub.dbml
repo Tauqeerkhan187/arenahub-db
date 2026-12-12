@@ -1,0 +1,156 @@
+// ArenaHub schema (D2). Paste into https://dbdiagram.io
+// Composite "same game" and "registered in this tournament" foreign keys are shown as notes.
+
+Project ArenaHub {
+  database_type: 'PostgreSQL'
+  Note: 'E-sports tournament platform: single-elimination brackets, live leaderboard'
+}
+
+Table countries {
+  country_code char(2) [pk, note: 'ISO code, CHECK ^[A-Z]{2}$']
+  name text [not null, unique]
+}
+
+Table games {
+  game_id smallint [pk, increment]
+  name text [not null, unique]
+  players_per_team smallint [not null, note: 'CHECK 1..10']
+}
+
+Table organisers {
+  organiser_id integer [pk, increment]
+  name text [not null, unique]
+  email text [not null, unique]
+  country_code char(2) [not null, ref: > countries.country_code]
+}
+
+Table players {
+  player_id integer [pk, increment]
+  handle text [not null, unique]
+  real_name text [not null]
+  country_code char(2) [not null, ref: > countries.country_code]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table teams {
+  team_id integer [pk, increment]
+  game_id smallint [not null, ref: > games.game_id]
+  name text [not null]
+  tag text [not null, note: 'CHECK length 2..5']
+  created_at timestamptz [not null, default: `now()`]
+  indexes {
+    (game_id, name) [unique]
+    (team_id, game_id) [unique, note: 'target of the same-game FK']
+  }
+}
+
+Table team_memberships {
+  membership_id integer [pk, increment]
+  team_id integer [not null, ref: > teams.team_id]
+  player_id integer [not null, ref: > players.player_id]
+  joined_at timestamptz [not null]
+  left_at timestamptz [note: 'NULL = still in the team; CHECK left_at > joined_at']
+  is_captain boolean [not null, default: false]
+  Note: 'EXCLUDE: a player is in one team at a time; a team has one captain at a time'
+}
+
+Table tournaments {
+  tournament_id integer [pk, increment]
+  organiser_id integer [not null, ref: > organisers.organiser_id]
+  game_id smallint [not null, ref: > games.game_id]
+  name text [not null, unique]
+  host_country char(2) [not null, ref: > countries.country_code]
+  bracket_size smallint [not null, note: 'CHECK IN (8,16,32,64)']
+  prize_pool_usd numeric(12,2) [not null, note: 'CHECK >= 0']
+  status text [not null, default: 'registration', note: 'registration | in_progress | completed | cancelled']
+  scheduled_start timestamptz [not null]
+  scheduled_end timestamptz [not null, note: 'CHECK > scheduled_start']
+  actual_start timestamptz
+  actual_end timestamptz [note: 'required when completed']
+  indexes {
+    (tournament_id, game_id) [unique]
+  }
+}
+
+Table registrations {
+  tournament_id integer [pk, ref: > tournaments.tournament_id]
+  team_id integer [pk, ref: > teams.team_id]
+  game_id smallint [not null, note: 'FK (tournament_id, game_id) and (team_id, game_id): team plays the tournament game']
+  seed smallint [not null, note: 'CHECK 1..64']
+  registered_at timestamptz [not null, default: `now()`]
+  indexes {
+    (tournament_id, seed) [unique]
+  }
+}
+
+Table matches {
+  match_id integer [pk, increment]
+  tournament_id integer [not null, ref: > tournaments.tournament_id]
+  round_no smallint [not null]
+  position smallint [not null]
+  team1_id integer [ref: > teams.team_id, note: 'FK (tournament_id, team1_id) -> registrations']
+  team2_id integer [ref: > teams.team_id, note: 'FK (tournament_id, team2_id) -> registrations']
+  next_match_id integer [ref: > matches.match_id, note: 'where the winner advances']
+  next_slot smallint [note: '1 = team1, 2 = team2']
+  status text [not null, default: 'pending', note: 'pending | scheduled | live | completed | forfeit']
+  scheduled_at timestamptz
+  started_at timestamptz
+  ended_at timestamptz
+  team1_score smallint
+  team2_score smallint
+  winner_team_id integer [ref: > teams.team_id, note: 'CHECK winner IN (team1, team2)']
+  forfeit_team_id integer [ref: > teams.team_id]
+  result_confirmed_at timestamptz
+  indexes {
+    (tournament_id, round_no, position) [unique]
+    (next_match_id, next_slot) [unique, name: 'one_feeder_per_slot']
+  }
+}
+
+Table match_players {
+  match_id integer [pk, ref: > matches.match_id]
+  player_id integer [pk, ref: > players.player_id]
+  team_id integer [not null, ref: > teams.team_id]
+}
+
+Table result_submissions {
+  submission_id integer [pk, increment]
+  match_id integer [not null, ref: > matches.match_id]
+  team_id integer [not null, ref: > teams.team_id]
+  submitted_by integer [not null, ref: > players.player_id]
+  winner_team_id integer [not null, ref: > teams.team_id]
+  team1_score smallint [not null]
+  team2_score smallint [not null]
+  is_forfeit boolean [not null, default: false]
+  submitted_at timestamptz [not null, default: `now()`]
+  indexes {
+    (match_id, team_id) [unique]
+  }
+}
+
+Table team_records {
+  team_id integer [pk, ref: - teams.team_id]
+  wins integer [not null, default: 0]
+  losses integer [not null, default: 0]
+  updated_at timestamptz [not null, default: `now()`]
+  Note: 'Deliberate denormalisation: leaderboard counters, updated in the D4 transaction'
+}
+
+Table prize_payouts {
+  payout_id integer [pk, increment]
+  tournament_id integer [not null, ref: > tournaments.tournament_id]
+  team_id integer [not null, ref: > teams.team_id]
+  placement smallint [not null]
+  amount_usd numeric(12,2) [not null]
+  paid_at timestamptz [not null]
+  indexes {
+    (tournament_id, team_id) [unique]
+  }
+}
+
+Table prize_payout_shares {
+  payout_id integer [pk, ref: > prize_payouts.payout_id]
+  player_id integer [pk, ref: > players.player_id]
+  amount_usd numeric(12,2) [not null]
+  Note: 'Deferred constraint trigger: shares must add up to the payout'
+}
