@@ -31,9 +31,9 @@ ArenaHub is an e-sports tournament platform. Organisers run **single-elimination
 
 | # | Question | Main tables |
 |---|---|---|
-| Q1 | **Current bracket of a tournament**: every match by round and position, with teams, score, winner and status | matches, teams |
-| Q2 | **A player's match history across teams**: every match they played, for which team, opponent and result | match_players, matches, teams |
-| Q3 | **Top 10 teams by win rate per game** (minimum number of matches, so a 1–0 team does not top the list) | matches, teams, games |
+| Q1 | **Current bracket of a tournament**: every match by round and position, with teams, score, winner and status | matches, match_teams, teams |
+| Q2 | **A player's match history across teams**: every match they played, for which team, opponent and result | match_players, matches, match_teams, teams |
+| Q3 | **Top 10 teams by win rate per game** (minimum number of matches, so a 1–0 team does not top the list) | matches, match_teams, teams, games |
 | Q4 | **Players who switched teams more than twice** (more than 3 memberships, so 3+ moves) | team_memberships, players |
 | Q5 | **Prize money paid per country** (in USD, by the players' countries, from each player's share) | prize_payout_shares, players, countries |
 | Q6 | **Matches that ended in a forfeit**, with tournament, teams and which team forfeited | matches |

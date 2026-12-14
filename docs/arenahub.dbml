@@ -1,5 +1,7 @@
-// ArenaHub schema (D2). Paste into https://dbdiagram.io
-// Composite "same game" and "registered in this tournament" foreign keys are shown as notes.
+// ArenaHub schema (D2, revised after Checkpoint 1). Paste into https://dbdiagram.io
+// Revision: the numbered team1/team2 columns were replaced by the match_teams table.
+// Composite "same game", "registered in this tournament" and "team is in this match"
+// foreign keys are written as notes and as refs on the main column.
 
 Project ArenaHub {
   database_type: 'PostgreSQL'
@@ -27,7 +29,7 @@ Table organisers {
 Table players {
   player_id integer [pk, increment]
   handle text [not null, unique]
-  real_name text [not null]
+  real_name text [not null, note: 'personal data: not granted to the app role']
   country_code char(2) [not null, ref: > countries.country_code]
   created_at timestamptz [not null, default: `now()`]
 }
@@ -88,44 +90,50 @@ Table matches {
   tournament_id integer [not null, ref: > tournaments.tournament_id]
   round_no smallint [not null]
   position smallint [not null]
-  team1_id integer [ref: > teams.team_id, note: 'FK (tournament_id, team1_id) -> registrations']
-  team2_id integer [ref: > teams.team_id, note: 'FK (tournament_id, team2_id) -> registrations']
-  next_match_id integer [ref: > matches.match_id, note: 'where the winner advances']
-  next_slot smallint [note: '1 = team1, 2 = team2']
-  status text [not null, default: 'pending', note: 'pending | scheduled | live | completed | forfeit']
+  next_match_id integer [ref: > matches.match_id, note: 'where the winner advances (same tournament)']
+  next_side text [note: 'top | bottom']
+  status text [not null, default: 'pending', note: 'pending | scheduled | live | disputed | completed | forfeit']
   scheduled_at timestamptz
   started_at timestamptz
   ended_at timestamptz
-  team1_score smallint
-  team2_score smallint
-  winner_team_id integer [ref: > teams.team_id, note: 'CHECK winner IN (team1, team2)']
-  forfeit_team_id integer [ref: > teams.team_id]
+  winner_team_id integer [note: 'FK (match_id, winner_team_id) -> match_teams: winner is in the match']
+  forfeit_team_id integer [note: 'FK (match_id, forfeit_team_id) -> match_teams']
   result_confirmed_at timestamptz
   indexes {
     (tournament_id, round_no, position) [unique]
-    (next_match_id, next_slot) [unique, name: 'one_feeder_per_slot']
+    (next_match_id, next_side) [unique, name: 'one_feeder_per_side']
+  }
+}
+
+Table match_teams {
+  match_id integer [pk, ref: > matches.match_id]
+  side text [pk, note: 'top | bottom: at most two teams per match']
+  tournament_id integer [not null, note: 'FK (tournament_id, team_id) -> registrations']
+  team_id integer [not null, ref: > teams.team_id]
+  score smallint [note: 'NULL until the result is confirmed']
+  indexes {
+    (match_id, team_id) [unique, name: 'different_teams']
   }
 }
 
 Table match_players {
   match_id integer [pk, ref: > matches.match_id]
   player_id integer [pk, ref: > players.player_id]
-  team_id integer [not null, ref: > teams.team_id]
+  team_id integer [not null, note: 'FK (match_id, team_id) -> match_teams: played for a team in this match']
 }
 
 Table result_submissions {
   submission_id integer [pk, increment]
   match_id integer [not null, ref: > matches.match_id]
-  team_id integer [not null, ref: > teams.team_id]
+  team_id integer [not null, ref: > teams.team_id, note: 'FK (match_id, team_id) -> match_teams']
   submitted_by integer [not null, ref: > players.player_id]
-  winner_team_id integer [not null, ref: > teams.team_id]
-  team1_score smallint [not null]
-  team2_score smallint [not null]
-  is_forfeit boolean [not null, default: false]
+  own_score smallint [not null]
+  opponent_score smallint [not null, note: 'CHECK no_draws: own_score <> opponent_score']
   submitted_at timestamptz [not null, default: `now()`]
   indexes {
-    (match_id, team_id) [unique]
+    (match_id, team_id) [unique, name: 'one_submission_per_team']
   }
+  Note: 'RLS: a captain sees only their own claim until the match is confirmed'
 }
 
 Table team_records {
@@ -133,7 +141,7 @@ Table team_records {
   wins integer [not null, default: 0]
   losses integer [not null, default: 0]
   updated_at timestamptz [not null, default: `now()`]
-  Note: 'Deliberate denormalisation: leaderboard counters, updated in the D4 transaction'
+  Note: 'Deliberate denormalisation: leaderboard counters, updated by submit_result() (D4)'
 }
 
 Table prize_payouts {
@@ -152,5 +160,5 @@ Table prize_payout_shares {
   payout_id integer [pk, ref: > prize_payouts.payout_id]
   player_id integer [pk, ref: > players.player_id]
   amount_usd numeric(12,2) [not null]
-  Note: 'Deferred constraint trigger: shares must add up to the payout'
+  Note: 'Deferred constraint trigger: shares add up to the payout. RLS: a player sees only their own shares'
 }
