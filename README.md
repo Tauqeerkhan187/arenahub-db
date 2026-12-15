@@ -45,7 +45,7 @@ arenahub-db/
 │   ├── D4_critical_write.md
 │   ├── D5_adr.md
 │   ├── D6_ai_log.md
-│   ├── arenahub.dbml             # paste into dbdiagram.io
+│   ├── arenahub.dbml             
 │   └── arenahub_diagram.png
 ├── sql/
 │   ├── schema.sql                # 1. tables and constraints
