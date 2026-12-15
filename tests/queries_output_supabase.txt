@@ -1,0 +1,507 @@
+SET
+SET
+ round_no | position |     top_team     | top_score |   bottom_team    | bottom_score |      winner      |  status   |      scheduled_at      
+----------+----------+------------------+-----------+------------------+--------------+------------------+-----------+------------------------
+        1 |        1 | Iron Eclipse     |         3 | Iberia Wolves    |            0 | Iron Eclipse     | completed | 2026-12-13 10:00:00+00
+        1 |        2 | Saigon Dynasty   |         3 | Rio Rangers      |            1 | Saigon Dynasty   | completed | 2026-12-13 10:15:00+00
+        1 |        3 | Lion City Vortex |         3 | Royal Outlaws    |            2 | Lion City Vortex | completed | 2026-12-13 10:21:00+00
+        1 |        4 | Lion City Ronin  |         3 | Iron Vortex      |            2 | Lion City Ronin  | completed | 2026-12-13 09:48:00+00
+        1 |        5 | Team Zenith      |         3 | Dubai Cyclone    |            1 | Team Zenith      | completed | 2026-12-13 09:54:00+00
+        1 |        6 | Crimson Ember    |         2 | Iron Dynasty     |            3 | Iron Dynasty     | completed | 2026-12-13 09:23:00+00
+        1 |        7 | Silent Wolves    |         3 | Bangkok Ronin    |            0 | Silent Wolves    | completed | 2026-12-13 09:48:00+00
+        1 |        8 | Tokyo Dragons    |         3 | Rio Comets       |            2 | Tokyo Dragons    | completed | 2026-12-13 10:09:00+00
+        2 |        1 | Iron Eclipse     |         2 | Saigon Dynasty   |            3 | Saigon Dynasty   | completed | 2026-12-13 15:06:00+00
+        2 |        2 | Lion City Vortex |         3 | Lion City Ronin  |            1 | Lion City Vortex | completed | 2026-12-13 14:48:00+00
+        2 |        3 | Team Zenith      |           | Iron Dynasty     |              |                  | live      | 2026-12-13 15:35:00+00
+        2 |        4 | Silent Wolves    |           | Tokyo Dragons    |              |                  | disputed  | 2026-12-13 15:06:00+00
+        3 |        1 | Saigon Dynasty   |           | Lion City Vortex |              |                  | scheduled | 2026-12-13 21:46:00+00
+        3 |        2 |                  |           |                  |              |                  | pending   | 2026-12-13 20:53:00+00
+        4 |        1 |                  |           |                  |              |                  | pending   | 2026-12-14 03:35:00+00
+(15 rows)
+
+ bracket_size | matches 
+--------------+---------
+           16 |      15
+(1 row)
+
+ played_on  |         tournament          | round_no |   played_for    |     opponent      | score | result 
+------------+-----------------------------+----------+-----------------+-------------------+-------+--------
+ 2025-01-09 | Rocket League Masters #3    |        1 | Iron Kraken     | Rio Wolves        | 3-1   | won
+ 2025-01-09 | Rocket League Masters #3    |        2 | Iron Kraken     | Golden Vortex     | 3-1   | won
+ 2025-01-10 | Rocket League Masters #3    |        3 | Iron Kraken     | Silent Hydra      | 1-3   | lost
+ 2025-01-14 | Rocket League Masters #5    |        1 | Iron Kraken     | Tokyo Dragons     | 3-2   | won
+ 2025-01-15 | Rocket League Masters #5    |        2 | Iron Kraken     | Team Wolves       | 3-1   | won
+ 2025-01-15 | Rocket League Masters #5    |        3 | Iron Kraken     | Rio Comets        | 3-1   | won
+ 2025-01-16 | Rocket League Masters #5    |        4 | Iron Kraken     | Rio Wolves        | 1-3   | lost
+ 2025-01-21 | Rocket League Series #8     |        1 | Iron Kraken     | Tokyo Dragons     | 1-3   | lost
+ 2025-02-19 | Rocket League Cup #21       |        2 | Iron Kraken     | Team Phoenix      | 3-2   | won
+ 2025-02-20 | Rocket League Cup #21       |        3 | Iron Kraken     | Tokyo Dragons     | 2-3   | lost
+ 2025-03-23 | Rocket League Open #35      |        1 | Iron Kraken     | Golden Havoc      | 3-0   | won
+ 2025-03-23 | Rocket League Open #35      |        2 | Iron Kraken     | Bangkok Ronin     | 3-1   | won
+ 2025-03-24 | Rocket League Open #35      |        3 | Iron Kraken     | Golden Vortex     | 3-1   | won
+ 2025-03-24 | Rocket League Open #35      |        4 | Iron Kraken     | Rio Comets        | 1-3   | lost
+ 2025-04-15 | Rocket League Clash #45     |        1 | Tokyo Dragons   | Iberia Titans     | 3-0   | won
+ 2025-04-15 | Rocket League Clash #45     |        2 | Tokyo Dragons   | Storm Hydra       | 3-2   | won
+ 2025-04-15 | Rocket League Clash #45     |        3 | Tokyo Dragons   | Nordic Inferno    | 3-0   | won
+ 2025-05-22 | Rocket League Clash #61     |        2 | Tokyo Dragons   | Team Wolves       | 1-3   | lost
+ 2025-06-04 | Rocket League Showdown #66  |        1 | Tokyo Dragons   | Rio Comets        | 3-2   | won
+ 2025-06-04 | Rocket League Showdown #66  |        2 | Tokyo Dragons   | Nordic Inferno    | 2-3   | lost
+ 2025-06-06 | Rocket League Open #67      |        1 | Tokyo Dragons   | Golden Havoc      | 3-2   | won
+ 2025-06-07 | Rocket League Open #67      |        3 | Tokyo Dragons   | Iron Kraken       | 1-3   | lost
+ 2025-06-12 | Rocket League Open #70      |        1 | Tokyo Dragons   | Iron Kraken       | 3-1   | won
+ 2025-07-23 | Rocket League Series #88    |        1 | Tokyo Dragons   | Lion City Cyclone | 3-1   | won
+ 2025-07-23 | Rocket League Series #88    |        2 | Tokyo Dragons   | Rio Wolves        | 3-2   | won
+ 2025-07-24 | Rocket League Series #88    |        3 | Tokyo Dragons   | Silent Hydra      | 3-1   | won
+ 2025-07-27 | Rocket League Masters #89   |        2 | Tokyo Dragons   | Nordic Inferno    | 2-3   | lost
+ 2025-08-03 | Rocket League Clash #92     |        2 | Tokyo Dragons   | Lion City Vortex  | 3-0   | won
+ 2025-08-03 | Rocket League Clash #92     |        3 | Tokyo Dragons   | Saigon Tempest    | 2-3   | lost
+ 2025-09-19 | Rocket League Clash #113    |        1 | Tokyo Dragons   | Team Zenith       | 0-3   | lost
+ 2025-10-19 | Rocket League Clash #126    |        1 | Tokyo Dragons   | Iron Kraken       | 0-3   | lost
+ 2025-12-03 | Rocket League Showdown #145 |        1 | Tokyo Dragons   | Golden Nova       | 3-1   | won
+ 2025-12-03 | Rocket League Showdown #145 |        2 | Tokyo Dragons   | Rio Wolves        | 3-2   | won
+ 2025-12-04 | Rocket League Showdown #145 |        3 | Tokyo Dragons   | Silent Titans     | 3-0   | won
+ 2025-12-04 | Rocket League Showdown #145 |        4 | Tokyo Dragons   | Iron Eclipse      | 3-0   | won
+ 2026-02-21 | Rocket League Masters #180  |        1 | Tokyo Dragons   | Team Phoenix      | 3-1   | won
+ 2026-02-21 | Rocket League Masters #180  |        2 | Tokyo Dragons   | Team Wolves       | 3-1   | won
+ 2026-02-22 | Rocket League Masters #180  |        3 | Tokyo Dragons   | Rio Vipers        | 3-0   | won
+ 2026-02-22 | Rocket League Masters #180  |        4 | Tokyo Dragons   | Rio Dragons       | 3-2   | won
+ 2026-02-23 | Rocket League Masters #180  |        5 | Tokyo Dragons   | Lion City Ronin   | 0-3   | lost
+ 2026-03-25 | Rocket League Series #194   |        1 | Tokyo Dragons   | Golden Havoc      | 1-3   | lost
+ 2026-05-25 | Rocket League Open #220     |        1 | Jakarta Falcons | Iberia Wolves     | 3-1   | won
+ 2026-05-25 | Rocket League Open #220     |        2 | Jakarta Falcons | Royal Outlaws     | 0-3   | lost
+ 2026-05-29 | Rocket League Cup #222      |        1 | Jakarta Falcons | Silent Titans     | 2-3   | lost
+ 2026-07-15 | Rocket League Open #242     |        1 | Jakarta Falcons | Jakarta Rangers   | 3-2   | won
+ 2026-07-15 | Rocket League Open #242     |        2 | Jakarta Falcons | Iron Eclipse      | 1-3   | lost
+ 2026-10-18 | Rocket League Open #283     |        1 | Silent Wolves   | Team Wolves       | 1-3   | lost
+(47 rows)
+
+ completed_matches_played 
+--------------------------
+                       47
+(1 row)
+
+       game        | rnk |        team         | played | wins | win_rate_pct 
+-------------------+-----+---------------------+--------+------+--------------
+ Counter-Strike 2  |   1 | Iberia Frostbite    |     66 |   54 |         81.8
+ Counter-Strike 2  |   2 | Lion City Sentinels |     64 |   47 |         73.4
+ Counter-Strike 2  |   3 | Lion City Phoenix   |     67 |   47 |         70.1
+ Counter-Strike 2  |   4 | Royal Phoenix       |     59 |   41 |         69.5
+ Counter-Strike 2  |   5 | Jakarta Nova        |     48 |   33 |         68.8
+ Counter-Strike 2  |   6 | Nordic Comets       |     52 |   33 |         63.5
+ Counter-Strike 2  |   7 | Rio Raptors         |     43 |   27 |         62.8
+ Counter-Strike 2  |   8 | Rio Ember           |     51 |   32 |         62.7
+ Counter-Strike 2  |   9 | Neon Spectre        |     42 |   26 |         61.9
+ Counter-Strike 2  |  10 | Saigon Frostbite    |     52 |   32 |         61.5
+ Dota 2            |   1 | Royal Havoc         |     61 |   48 |         78.7
+ Dota 2            |   2 | Neon Ember          |     60 |   43 |         71.7
+ Dota 2            |   3 | Saigon Nova         |     48 |   34 |         70.8
+ Dota 2            |   4 | Team Cyclone        |     47 |   32 |         68.1
+ Dota 2            |   5 | Team Dynasty        |     51 |   34 |         66.7
+ Dota 2            |   6 | Lion City Falcons   |     64 |   42 |         65.6
+ Dota 2            |   7 | Manila Ember        |     49 |   32 |         65.3
+ Dota 2            |   8 | Seoul Ronin         |     39 |   25 |         64.1
+ Dota 2            |   9 | Tokyo Vipers        |     54 |   34 |         63.0
+ Dota 2            |  10 | Neon Raptors        |     45 |   28 |         62.2
+ League of Legends |   1 | Golden Vortex       |    113 |   91 |         80.5
+ League of Legends |   2 | Golden Zenith       |     59 |   42 |         71.2
+ League of Legends |   3 | Golden Raptors      |     82 |   55 |         67.1
+ League of Legends |   4 | Team Valkyrie       |     66 |   44 |         66.7
+ League of Legends |   5 | Iron Raptors        |     67 |   43 |         64.2
+ League of Legends |   6 | Tokyo Zenith        |     61 |   39 |         63.9
+ League of Legends |   7 | Seoul Falcons       |     68 |   43 |         63.2
+ League of Legends |   8 | Iron Phoenix        |     54 |   34 |         63.0
+ League of Legends |   9 | Seoul Phoenix       |     51 |   32 |         62.7
+ League of Legends |  10 | Bangkok Zenith      |     50 |   30 |         60.0
+ League of Legends |  10 | Crimson Cyclone     |     60 |   36 |         60.0
+ Rocket League     |   1 | Iron Apex           |     80 |   63 |         78.8
+ Rocket League     |   2 | Lion City Ronin     |     63 |   43 |         68.3
+ Rocket League     |   3 | Lion City Monarchs  |     79 |   53 |         67.1
+ Rocket League     |   4 | Saigon Dynasty      |     62 |   41 |         66.1
+ Rocket League     |   5 | Crimson Ember       |     66 |   43 |         65.2
+ Rocket League     |   6 | Iron Eclipse        |     71 |   46 |         64.8
+ Rocket League     |   7 | Silent Kraken       |     65 |   42 |         64.6
+ Rocket League     |   8 | Rio Wolves          |     60 |   37 |         61.7
+ Rocket League     |   9 | Iberia Kraken       |     49 |   30 |         61.2
+ Rocket League     |  10 | Jakarta Falcons     |     59 |   36 |         61.0
+ Valorant          |   1 | Seoul Inferno       |     64 |   51 |         79.7
+ Valorant          |   2 | Nordic Ember        |     48 |   35 |         72.9
+ Valorant          |   3 | Rio Zenith          |     48 |   34 |         70.8
+ Valorant          |   4 | Tokyo Shoguns       |     55 |   38 |         69.1
+ Valorant          |   5 | Neon Phoenix        |     58 |   39 |         67.2
+ Valorant          |   6 | Saigon Spectre      |     48 |   32 |         66.7
+ Valorant          |   7 | Seoul Apex          |     50 |   33 |         66.0
+ Valorant          |   8 | Manila Eclipse      |     39 |   25 |         64.1
+ Valorant          |   9 | Jakarta Outlaws     |     58 |   37 |         63.8
+ Valorant          |  10 | Royal Hydra         |     41 |   26 |         63.4
+(51 rows)
+
+ teams_where_records_disagree 
+------------------------------
+                            0
+(1 row)
+
+   handle    | country_code | switches |                                        team_path                                         
+-------------+--------------+----------+------------------------------------------------------------------------------------------
+ Kymorbel    | FR           |        4 | Iron Kraken -> Tokyo Dragons -> Jakarta Falcons -> Silent Wolves -> Team Ronin
+ Luzenzo     | PH           |        4 | Nordic Shoguns -> Royal Wolves -> Neon Raptors -> Bangkok Vipers -> Manila Dragons
+ Phakagar    | MY           |        4 | Iron Blitz -> Silent Shoguns -> Black Vipers -> Rio Outlaws -> Team Havoc
+ Rara31      | AE           |        4 | Royal Raptors -> Crimson Ember -> Jakarta Rangers -> Nordic Rangers -> Jakarta Frostbite
+ Vexvexwa    | VN           |        4 | Seoul Ronin -> Neon Tempest -> Golden Cyclone -> Royal Dynasty -> Royal Valkyrie
+ Belkynox    | AE           |        3 | Nordic Inferno -> Lion City Vortex -> Iron Eclipse -> Rio Wolves
+ Dextek      | US           |        3 | Golden Ember -> Lion City Cyclone -> Tokyo Dragons -> Silent Wolves
+ Garkazo     | ID           |        3 | Iron Wolves -> Manila Shoguns -> Jakarta Ember -> Silent Dynasty
+ Gartekdex39 | MY           |        3 | Manila Wolves -> Dubai Comets -> Rio Hydra -> Rio Raptors
+ Hexshi68    | JP           |        3 | Manila Dragons -> Jakarta Havoc -> Black Dragons -> Bangkok Raptors
+ Ionhexmor   | TH           |        3 | Iberia Vipers -> Rio Zenith -> Nordic Falcons -> Dubai Sentinels
+ Jinzen8     | DE           |        3 | Team Wolves -> Crimson Ember -> Team Phoenix -> Royal Rangers
+ Kybelhex    | MY           |        3 | Golden Ember -> Team Spectre -> Black Ember -> Bangkok Gladiators
+ Kylu17      | IN           |        3 | Silent Kraken -> Iberia Frostbite -> Silent Titans -> Jakarta Falcons
+ Lunoxvex    | SG           |        3 | Black Vipers -> Team Dragons -> Seoul Zenith -> Saigon Tempest
+ Miionion71  | ES           |        3 | Iberia Tempest -> Royal Dynasty -> Neon Raptors -> Saigon Nova
+ Miranox86   | KR           |        3 | Iberia Ronin -> Tokyo Raptors -> Golden Phoenix -> Royal Dynasty
+ Mishifyr24  | TH           |        3 | Lion City Falcons -> Crimson Comets -> Golden Ember -> Royal Outlaws
+ Morfyrshi   | PH           |        3 | Royal Rangers -> Dubai Cyclone -> Storm Hydra -> Golden Ember
+ Phara       | PH           |        3 | Iberia Frostbite -> Storm Hydra -> Dubai Cyclone -> Royal Outlaws
+ Phaulbel    | KR           |        3 | Iberia Ember -> Seoul Inferno -> Iberia Titans -> Golden Nova
+ Quaionmi    | FR           |        3 | Dubai Cyclone -> Team Phoenix -> Crimson Ember -> Dubai Cyclone
+ Quajinlu59  | KR           |        3 | Lion City Zenith -> Royal Spectre -> Black Hydra -> Bangkok Sentinels
+ Rabelmi     | CN           |        3 | Lion City Ronin -> Silent Wolves -> Saigon Dynasty -> Team Outlaws
+ Roky48      | VN           |        3 | Dubai Gladiators -> Lion City Vipers -> Silent Nova -> Manila Ember
+ Sadexmor    | PH           |        3 | Rio Wolves -> Iberia Kraken -> Storm Hydra -> Iron Kraken
+ Sagar       | SA           |        3 | Lion City Spectre -> Jakarta Havoc -> Saigon Frostbite -> Golden Gladiators
+ Sazovex     | DK           |        3 | Black Monarchs -> Bangkok Zenith -> Crimson Cyclone -> Iron Raptors
+ Shinoxul    | KR           |        3 | Storm Phoenix -> Seoul Rangers -> Tokyo Cyclone -> Neon Raptors
+ Shiul26     | FR           |        3 | Rio Ember -> Storm Nova -> Crimson Dynasty -> Silent Nova
+ Shizen      | VN           |        3 | Tokyo Monarchs -> Dubai Inferno -> Neon Gladiators -> Dubai Apex
+ Tekka       | VN           |        3 | Rio Hydra -> Team Tempest -> Bangkok Outlaws -> Crimson Dynasty
+ Tekphami86  | SG           |        3 | Silent Wolves -> Lion City Ronin -> Seoul Inferno -> Iberia Ember
+ Tekromi     | SG           |        3 | Silent Hydra -> Bangkok Ronin -> Jakarta Falcons -> Silent Titans
+ Torshi46    | TH           |        3 | Storm Titans -> Nordic Valkyrie -> Saigon Frostbite -> Jakarta Havoc
+ Ulion       | BR           |        3 | Jakarta Falcons -> Tokyo Dragons -> Lion City Cyclone -> Rio Comets
+ Vexmi       | SG           |        3 | Iberia Wolves -> Silent Wolves -> Jakarta Falcons -> Silent Titans
+ Vexwamor    | TH           |        3 | Crimson Nova -> Tokyo Outlaws -> Dubai Frostbite -> Seoul Falcons
+ Wadex       | BR           |        3 | Silent Titans -> Golden Nova -> Iberia Frostbite -> Iberia Wolves
+ Zentor      | KR           |        3 | Black Gladiators -> Crimson Inferno -> Royal Sentinels -> Lion City Apex
+ Zobeljin    | SA           |        3 | Dubai Dragons -> Royal Rangers -> Rio Comets -> Lion City Monarchs
+ Zotek87     | SE           |        3 | Crimson Ember -> Royal Raptors -> Team Ronin -> Silent Wolves
+(42 rows)
+
+ memberships | players 
+-------------+---------
+           1 |    1240
+           2 |     513
+           3 |     137
+           4 |      37
+           5 |       5
+(5 rows)
+
+       country        | paid_players | prize_usd 
+----------------------+--------------+-----------
+ Thailand             |          188 | 749826.28
+ Indonesia            |          111 | 492998.17
+ South Korea          |          113 | 492456.37
+ Philippines          |          104 | 476922.88
+ United States        |          123 | 467445.75
+ Vietnam              |          100 | 445197.85
+ China                |          108 | 403838.59
+ Malaysia             |           86 | 342906.31
+ Singapore            |           61 | 320509.33
+ United Kingdom       |           75 | 308612.39
+ Germany              |           72 | 297584.40
+ Brazil               |           85 | 295316.52
+ Spain                |           58 | 292127.96
+ United Arab Emirates |           45 | 275010.36
+ Japan                |           76 | 262586.38
+ India                |           75 | 252107.34
+ France               |           72 | 251046.88
+ Sweden               |           69 | 219179.10
+ Saudi Arabia         |           59 | 219050.03
+ Denmark              |           38 |  94077.11
+(20 rows)
+
+ shares_total | payouts_total 
+--------------+---------------
+   6958800.00 |    6958800.00
+(1 row)
+
+ match_id |             tournament              | round_no |    forfeited_by    |      awarded_to      |        ended_at        
+----------+-------------------------------------+----------+--------------------+----------------------+------------------------
+     6792 | Valorant Invitational #298          |        4 | Team Outlaws       | Seoul Inferno        | 2026-11-24 01:59:00+00
+     6791 | Valorant Invitational #298          |        3 | Black Gladiators   | Black Wolves         | 2026-11-23 14:55:00+00
+     6774 | Valorant Invitational #298          |        2 | Manila Eclipse     | Nordic Falcons       | 2026-11-23 03:21:00+00
+     6779 | Valorant Invitational #298          |        2 | Manila Shoguns     | Jakarta Ember        | 2026-11-23 02:52:00+00
+     6771 | Valorant Invitational #298          |        2 | Nordic Havoc       | Iberia Apex          | 2026-11-23 02:05:00+00
+     6746 | Valorant Invitational #298          |        1 | Black Ember        | Iron Spectre         | 2026-11-22 15:36:00+00
+     6641 | League of Legends Clash #292        |        1 | Dubai Nova         | Team Tempest         | 2026-11-07 12:36:00+00
+     6594 | Rocket League Showdown #289         |        3 | Royal Raptors      | Lion City Ronin      | 2026-11-02 06:38:00+00
+     6558 | Counter-Strike 2 Clash #288         |        2 | Nordic Valkyrie    | Dubai Tempest        | 2026-10-29 21:48:00+00
+     6495 | Valorant Masters #285               |        1 | Rio Outlaws        | Saigon Spectre       | 2026-10-22 10:34:00+00
+     6481 | League of Legends Open #284         |        2 | Team Havoc         | Dubai Frostbite      | 2026-10-20 17:24:00+00
+     6459 | Rocket League Open #283             |        2 | Lion City Cyclone  | Rio Wolves           | 2026-10-19 00:44:00+00
+     6384 | Counter-Strike 2 Cup #280           |        3 | Lion City Spectre  | Saigon Wolves        | 2026-10-12 12:18:00+00
+     6276 | Counter-Strike 2 Cup #279           |        1 | Nordic Apex        | Seoul Phoenix        | 2026-10-09 13:50:00+00
+     6297 | Counter-Strike 2 Cup #279           |        1 | Manila Spectre     | Storm Vortex         | 2026-10-09 13:34:00+00
+     6210 | League of Legends Clash #276        |        1 | Iron Cyclone       | Iberia Blitz         | 2026-10-01 10:29:00+00
+     6199 | Rocket League Masters #275          |        1 | Golden Ember       | Team Outlaws         | 2026-09-28 13:13:00+00
+     6123 | League of Legends Open #271         |        1 | Black Rangers      | Golden Vortex        | 2026-09-20 13:10:00+00
+     6117 | Valorant Clash #270                 |        2 | Manila Eclipse     | Silent Dynasty       | 2026-09-17 16:50:00+00
+     6095 | Rocket League Masters #269          |        2 | Seoul Inferno      | Silent Kraken        | 2026-09-15 19:16:00+00
+     6091 | Rocket League Masters #269          |        1 | Iron Dynasty       | Golden Havoc         | 2026-09-15 10:15:00+00
+     6072 | Dota 2 Cup #268                     |        4 | Iberia Rangers     | Silent Nova          | 2026-09-14 22:19:00+00
+     6073 | Dota 2 Cup #268                     |        4 | Tokyo Vortex       | Royal Valkyrie       | 2026-09-14 22:10:00+00
+     5985 | Rocket League Showdown #266         |        1 | Lion City Vortex   | Nordic Shoguns       | 2026-09-09 11:47:00+00
+     5930 | Dota 2 Masters #263                 |        1 | Manila Dragons     | Rio Shoguns          | 2026-09-01 14:47:00+00
+     5897 | Valorant Invitational #262          |        2 | Black Ember        | Seoul Apex           | 2026-08-30 00:21:00+00
+     5862 | Valorant Invitational #262          |        1 | Saigon Valkyrie    | Nordic Ember         | 2026-08-29 12:04:00+00
+     5808 | Dota 2 Open #258                    |        2 | Saigon Apex        | Neon Ember           | 2026-08-21 00:47:00+00
+     5785 | Valorant Invitational #257          |        2 | Storm Vipers       | Royal Hydra          | 2026-08-19 20:33:00+00
+     5782 | Valorant Invitational #257          |        1 | Storm Raptors      | Silent Sentinels     | 2026-08-19 14:46:00+00
+     5784 | Valorant Invitational #257          |        1 | Team Raptors       | Seoul Dynasty        | 2026-08-19 14:30:00+00
+     5776 | Dota 2 Cup #256                     |        5 | Neon Raptors       | Seoul Blitz          | 2026-08-18 02:17:00+00
+     5775 | Dota 2 Cup #256                     |        4 | Tokyo Zenith       | Seoul Blitz          | 2026-08-17 17:47:00+00
+     5760 | Dota 2 Cup #256                     |        1 | Manila Dragons     | Tokyo Zenith         | 2026-08-16 13:48:00+00
+     5758 | Dota 2 Cup #256                     |        1 | Tokyo Vortex       | Team Dynasty         | 2026-08-16 12:40:00+00
+     5726 | League of Legends Series #254       |        1 | Bangkok Outlaws    | Lion City Titans     | 2026-08-11 11:39:00+00
+     5694 | Valorant Clash #252                 |        1 | Tokyo Eclipse      | Rio Zenith           | 2026-08-06 11:02:00+00
+     5621 | Valorant Masters #246               |        2 | Storm Vipers       | Seoul Apex           | 2026-07-23 17:53:00+00
+     5592 | Valorant Clash #244                 |        3 | Seoul Sentinels    | Jakarta Shoguns      | 2026-07-21 08:23:00+00
+     5570 | Valorant Clash #244                 |        1 | Team Apex          | Storm Vipers         | 2026-07-20 12:29:00+00
+     5540 | Rocket League Open #242             |        2 | Crimson Comets     | Team Ronin           | 2026-07-16 00:14:24+00
+     5543 | Rocket League Open #242             |        2 | Iron Kraken        | Rio Wolves           | 2026-07-16 00:04:24+00
+     5537 | Rocket League Open #242             |        2 | Golden Ember       | Team Zenith          | 2026-07-15 23:16:24+00
+     5505 | Dota 2 Cup #241                     |        2 | Neon Raptors       | Royal Havoc          | 2026-07-13 20:39:00+00
+     5485 | League of Legends Showdown #240     |        1 | Bangkok Phoenix    | Team Havoc           | 2026-07-10 12:46:00+00
+     5464 | Valorant Showdown #238              |        3 | Iberia Apex        | Storm Falcons        | 2026-07-05 22:30:00+00
+     5459 | Valorant Showdown #238              |        1 | Iberia Hydra       | Seoul Dynasty        | 2026-07-05 10:58:00+00
+     5435 | Rocket League Showdown #236         |        2 | Iron Kraken        | Lion City Dragons    | 2026-07-01 21:53:00+00
+     5227 | Valorant Series #227                |        1 | Iron Hydra         | Neon Phoenix         | 2026-06-10 15:10:00+00
+     5188 | Counter-Strike 2 Invitational #224  |        2 | Bangkok Gladiators | Jakarta Ronin        | 2026-06-04 19:35:00+00
+     4920 | Dota 2 Invitational #212            |        3 | Lion City Vipers   | Tokyo Cyclone        | 2026-05-08 07:50:00+00
+     4873 | Dota 2 Masters #211                 |        1 | Black Dragons      | Tokyo Zenith         | 2026-05-05 10:46:00+00
+     4827 | Valorant Showdown #209              |        1 | Silent Sentinels   | Neon Apex            | 2026-04-30 10:10:00+00
+     4806 | League of Legends Open #208         |        2 | Crimson Gladiators | Rio Raptors          | 2026-04-27 21:14:00+00
+     4802 | League of Legends Open #208         |        2 | Iberia Phoenix     | Bangkok Zenith       | 2026-04-27 20:09:00+00
+     4794 | League of Legends Open #208         |        1 | Lion City Zenith   | Rio Raptors          | 2026-04-27 11:08:00+00
+     4764 | Rocket League Masters #206          |        1 | Silent Ember       | Iron Apex            | 2026-04-22 10:59:00+00
+     4765 | Rocket League Masters #206          |        1 | Iberia Wolves      | Lion City Monarchs   | 2026-04-22 10:46:00+00
+     4740 | Counter-Strike 2 Masters #204       |        1 | Seoul Titans       | Iron Falcons         | 2026-04-17 12:48:00+00
+     4655 | League of Legends Invitational #198 |        1 | Rio Outlaws        | Saigon Tempest       | 2026-04-04 10:34:00+00
+     4479 | Valorant Clash #190                 |        1 | Rio Outlaws        | Manila Eclipse       | 2026-03-17 12:25:00+00
+     4363 | Counter-Strike 2 Clash #184         |        4 | Black Frostbite    | Saigon Frostbite     | 2026-03-04 22:14:00+00
+     4329 | Counter-Strike 2 Clash #184         |        1 | Seoul Cyclone      | Lion City Valkyrie   | 2026-03-03 10:09:00+00
+     4333 | Counter-Strike 2 Clash #184         |        1 | Dubai Outlaws      | Dubai Inferno        | 2026-03-03 09:43:00+00
+     4217 | Rocket League Masters #180          |        1 | Royal Rangers      | Lion City Vortex     | 2026-02-21 13:38:00+00
+     4215 | Rocket League Masters #180          |        1 | Iberia Ember       | Lion City Monarchs   | 2026-02-21 13:16:00+00
+     4165 | Dota 2 Series #177                  |        4 | Tokyo Vipers       | Royal Havoc          | 2026-02-15 15:16:00+00
+     4144 | Dota 2 Series #177                  |        1 | Iberia Rangers     | Seoul Blitz          | 2026-02-14 10:57:00+00
+     4093 | Dota 2 Showdown #175                |        1 | Rio Zenith         | Lion City Falcons    | 2026-02-10 13:21:00+00
+     4076 | Valorant Open #174                  |        2 | Nordic Ember       | Seoul Inferno        | 2026-02-08 20:54:00+00
+     4066 | Valorant Open #174                  |        1 | Iron Frostbite     | Iron Spectre         | 2026-02-08 12:34:00+00
+     4036 | League of Legends Clash #173        |        1 | Nordic Valkyrie    | Team Valkyrie        | 2026-02-06 11:33:00+00
+     3970 | League of Legends Series #169       |        1 | Rio Hydra          | Iberia Phoenix       | 2026-01-28 10:41:00+00
+     3951 | Valorant Invitational #167          |        3 | Crimson Inferno    | Seoul Inferno        | 2026-01-24 00:14:00+00
+     3923 | Rocket League Clash #165            |        2 | Silent Hydra       | Storm Hydra          | 2026-01-19 04:08:24+00
+     3924 | Rocket League Clash #165            |        2 | Team Phoenix       | Iron Kraken          | 2026-01-19 03:26:24+00
+     3809 | League of Legends Series #160       |        1 | Golden Raptors     | Nordic Valkyrie      | 2026-01-06 10:14:00+00
+     3723 | League of Legends Series #156       |        1 | Crimson Dynasty    | Team Valkyrie        | 2025-12-28 14:49:00+00
+     3700 | Dota 2 Series #155                  |        1 | Dubai Gladiators   | Iberia Tempest       | 2025-12-25 12:15:00+00
+     3676 | Dota 2 Series #154                  |        1 | Rio Shoguns        | Royal Dynasty        | 2025-12-24 11:22:00+00
+     3678 | Dota 2 Series #154                  |        1 | Team Tempest       | Nordic Inferno       | 2025-12-24 11:14:00+00
+     3633 | Dota 2 Clash #151                   |        6 | Tokyo Raptors      | Royal Havoc          | 2025-12-18 21:57:00+00
+     3621 | Dota 2 Clash #151                   |        3 | Storm Phoenix      | Saigon Nova          | 2025-12-17 10:21:00+00
+     3622 | Dota 2 Clash #151                   |        3 | Silent Wolves      | Royal Dynasty        | 2025-12-17 09:57:00+00
+     3582 | Dota 2 Clash #151                   |        1 | Nordic Vipers      | Iberia Ronin         | 2025-12-16 10:48:00+00
+     3592 | Dota 2 Clash #151                   |        1 | Rio Zenith         | Nordic Shoguns       | 2025-12-16 09:55:00+00
+     3535 | Valorant Cup #147                   |        1 | Iron Comets        | Tokyo Shoguns        | 2025-12-08 11:42:00+00
+     3416 | Counter-Strike 2 Open #141          |        1 | Silent Cyclone     | Manila Tempest       | 2025-11-24 14:02:00+00
+     3417 | Counter-Strike 2 Open #141          |        1 | Lion City Phoenix  | Nordic Kraken        | 2025-11-24 12:33:00+00
+     3372 | Dota 2 Open #140                    |        1 | Silent Nova        | Lion City Vipers     | 2025-11-22 11:51:00+00
+     3322 | League of Legends Showdown #138     |        2 | Crimson Phoenix    | Golden Raptors       | 2025-11-16 21:41:00+00
+     3295 | League of Legends Masters #137      |        2 | Storm Blitz        | Silent Shoguns       | 2025-11-14 23:49:00+00
+     3284 | League of Legends Masters #137      |        1 | Manila Raptors     | Saigon Tempest       | 2025-11-14 14:24:00+00
+     3219 | League of Legends Series #133       |        1 | Manila Titans      | Team Valkyrie        | 2025-11-05 09:38:00+00
+     3211 | Valorant Clash #132                 |        4 | Black Gladiators   | Neon Apex            | 2025-11-03 14:58:00+00
+     3189 | Valorant Clash #132                 |        1 | Nordic Falcons     | Silent Dynasty       | 2025-11-02 09:56:00+00
+     3098 | Rocket League Open #128             |        1 | Dubai Hydra        | Jakarta Titans       | 2025-10-25 10:20:00+00
+     3094 | Rocket League Open #128             |        1 | Royal Outlaws      | Team Zenith          | 2025-10-25 09:36:00+00
+     3056 | Rocket League Showdown #127         |        1 | Nordic Shoguns     | Lion City Vortex     | 2025-10-23 12:41:00+00
+     2995 | Rocket League Clash #126            |        1 | Lion City Vortex   | Royal Raptors        | 2025-10-19 11:40:00+00
+     3012 | Rocket League Clash #126            |        1 | Nordic Inferno     | Iron Dynasty         | 2025-10-19 10:54:00+00
+     2982 | Dota 2 Cup #125                     |        2 | Team Tempest       | Iberia Ronin         | 2025-10-17 19:13:45+00
+     2983 | Dota 2 Cup #125                     |        2 | Nordic Shoguns     | Silent Falcons       | 2025-10-17 18:47:45+00
+     2927 | League of Legends Clash #123        |        1 | Bangkok Zenith     | Crimson Zenith       | 2025-10-13 13:47:00+00
+     2923 | League of Legends Showdown #122     |        3 | Bangkok Phoenix    | Jakarta Wolves       | 2025-10-11 05:23:00+00
+     2876 | League of Legends Showdown #120     |        1 | Jakarta Wolves     | Tokyo Zenith         | 2025-10-05 12:15:00+00
+     2869 | Counter-Strike 2 Cup #119           |        2 | Team Spectre       | Seoul Cyclone        | 2025-10-03 21:06:00+00
+     2863 | Counter-Strike 2 Cup #119           |        1 | Storm Dynasty      | Seoul Cyclone        | 2025-10-03 14:56:00+00
+     2851 | Valorant Series #118                |        1 | Seoul Tempest      | Iberia Kraken        | 2025-10-01 09:40:00+00
+     2732 | League of Legends Showdown #112     |        2 | Manila Eclipse     | Storm Blitz          | 2025-09-17 15:56:00+00
+     2637 | League of Legends Masters #107      |        1 | Silent Shoguns     | Storm Blitz          | 2025-09-05 12:59:00+00
+     2622 | League of Legends Masters #107      |        1 | Crimson Gladiators | Royal Vipers         | 2025-09-05 11:47:00+00
+     2603 | Valorant Series #106                |        2 | Nordic Zenith      | Seoul Sentinels      | 2025-09-04 20:32:00+00
+     2590 | League of Legends Series #105       |        3 | Team Havoc         | Lion City Zenith     | 2025-09-02 23:20:00+00
+     2518 | League of Legends Invitational #101 |        3 | Lion City Wolves   | Golden Raptors       | 2025-08-25 07:30:00+00
+     2503 | League of Legends Invitational #101 |        1 | Manila Wolves      | Dubai Vipers         | 2025-08-24 13:49:00+00
+     2505 | League of Legends Invitational #101 |        1 | Rio Hydra          | Manila Eclipse       | 2025-08-24 13:18:00+00
+     2483 | League of Legends Series #100       |        2 | Manila Raptors     | Lion City Titans     | 2025-08-22 03:31:24+00
+     2400 | League of Legends Clash #99         |        1 | Seoul Zenith       | Iron Phoenix         | 2025-08-19 10:08:00+00
+     2415 | League of Legends Clash #99         |        1 | Nordic Valkyrie    | Lion City Titans     | 2025-08-19 10:02:00+00
+     2387 | Counter-Strike 2 Masters #98        |        2 | Rio Ember          | Saigon Rangers       | 2025-08-17 21:09:00+00
+     2388 | Counter-Strike 2 Masters #98        |        2 | Silent Phoenix     | Black Frostbite      | 2025-08-17 20:13:00+00
+     2316 | Counter-Strike 2 Showdown #95       |        2 | Neon Blitz         | Silent Wolves        | 2025-08-09 16:00:00+00
+     2231 | Rocket League Masters #89           |        4 | Iberia Titans      | Silent Wolves        | 2025-07-28 04:12:00+00
+     2202 | Rocket League Series #88            |        2 | Iron Apex          | Lion City Monarchs   | 2025-07-23 18:41:00+00
+     2174 | Counter-Strike 2 Cup #87            |        2 | Team Cyclone       | Bangkok Comets       | 2025-07-21 21:00:00+00
+     2159 | Counter-Strike 2 Cup #87            |        1 | Rio Ember          | Nordic Apex          | 2025-07-21 12:29:00+00
+     2124 | Valorant Invitational #85           |        1 | Crimson Inferno    | Neon Apex            | 2025-07-17 10:39:00+00
+     2127 | Valorant Invitational #85           |        1 | Saigon Havoc       | Jakarta Shoguns      | 2025-07-17 09:22:00+00
+     2064 | Valorant Masters #82                |        4 | Rio Zenith         | Team Outlaws         | 2025-07-12 13:34:30+00
+     2078 | Dota 2 Cup #83                      |        1 | Jakarta Cyclone    | Royal Wolves         | 2025-07-12 12:15:00+00
+     2009 | Valorant Masters #82                |        1 | Iron Wolves        | Rio Zenith           | 2025-07-10 12:57:00+00
+     1900 | Dota 2 Showdown #79                 |        2 | Neon Ember         | Neon Tempest         | 2025-07-04 22:30:00+00
+     1907 | Dota 2 Showdown #79                 |        2 | Seoul Blitz        | Iberia Rangers       | 2025-07-04 22:20:00+00
+     1883 | Dota 2 Showdown #79                 |        1 | Tokyo Cyclone      | Iberia Rangers       | 2025-07-04 10:17:00+00
+     1860 | Dota 2 Series #78                   |        4 | Lion City Falcons  | Royal Havoc          | 2025-07-02 02:46:00+00
+     1845 | Dota 2 Series #78                   |        2 | Golden Tempest     | Team Tempest         | 2025-07-01 02:23:00+00
+     1815 | Dota 2 Series #78                   |        1 | Nordic Vipers      | Iberia Ronin         | 2025-06-30 15:40:00+00
+     1817 | Dota 2 Series #78                   |        1 | Seoul Ronin        | Royal Wolves         | 2025-06-30 15:36:00+00
+     1805 | Dota 2 Series #78                   |        1 | Saigon Apex        | Neon Raptors         | 2025-06-30 15:33:00+00
+     1833 | Dota 2 Series #78                   |        1 | Rio Ember          | Royal Valkyrie       | 2025-06-30 14:25:00+00
+     1792 | Counter-Strike 2 Series #77         |        1 | Black Ember        | Saigon Rangers       | 2025-06-28 09:40:00+00
+     1749 | Rocket League Series #74            |        1 | Dubai Hydra        | Iron Dynasty         | 2025-06-21 15:54:00+00
+     1701 | Valorant Masters #72                |        3 | Iron Frostbite     | Neon Phoenix         | 2025-06-19 20:03:00+00
+     1734 | Counter-Strike 2 Masters #73        |        2 | Bangkok Gladiators | Tokyo Monarchs       | 2025-06-19 19:46:00+00
+     1716 | Counter-Strike 2 Masters #73        |        1 | Neon Blitz         | Manila Tempest       | 2025-06-19 09:57:00+00
+     1727 | Counter-Strike 2 Masters #73        |        1 | Iron Comets        | Neon Gladiators      | 2025-06-19 09:41:00+00
+     1728 | Counter-Strike 2 Masters #73        |        1 | Seoul Titans       | Storm Vortex         | 2025-06-19 09:20:00+00
+     1649 | Dota 2 Invitational #71             |        4 | Saigon Nova        | Tokyo Raptors        | 2025-06-15 02:43:00+00
+     1636 | Dota 2 Invitational #71             |        1 | Silent Wolves      | Lion City Falcons    | 2025-06-14 10:00:00+00
+     1462 | Dota 2 Masters #64                  |        1 | Tokyo Vipers       | Iron Ember           | 2025-05-29 12:31:00+00
+     1443 | Valorant Open #62                   |        2 | Black Gladiators   | Seoul Dynasty        | 2025-05-24 22:05:00+00
+     1431 | Valorant Open #62                   |        1 | Iberia Vipers      | Crimson Eclipse      | 2025-05-24 13:49:00+00
+     1369 | Rocket League Clash #61             |        1 | Royal Outlaws      | Team Zenith          | 2025-05-22 11:43:00+00
+     1328 | Valorant Invitational #58           |        2 | Nordic Ember       | Rio Zenith           | 2025-05-15 23:02:00+00
+     1296 | Counter-Strike 2 Open #56           |        2 | Jakarta Ronin      | Lion City Ember      | 2025-05-12 01:00:00+00
+     1294 | Counter-Strike 2 Open #56           |        2 | Silent Phoenix     | Rio Ember            | 2025-05-12 00:29:00+00
+     1218 | Valorant Series #53                 |        1 | Iberia Kraken      | Seoul Dynasty        | 2025-05-05 11:56:00+00
+     1167 | League of Legends Clash #49         |        1 | Crimson Gladiators | Manila Raptors       | 2025-04-25 12:17:00+00
+     1146 | Counter-Strike 2 Series #48         |        3 | Neon Spectre       | Iberia Frostbite     | 2025-04-24 12:28:00+00
+     1144 | Counter-Strike 2 Series #48         |        2 | Golden Ember       | Rio Apex             | 2025-04-24 01:11:00+00
+     1137 | Counter-Strike 2 Series #48         |        2 | Bangkok Comets     | Team Cyclone         | 2025-04-24 01:00:00+00
+     1139 | Counter-Strike 2 Series #48         |        2 | Rio Raptors        | Nordic Monarchs      | 2025-04-24 00:48:00+00
+     1084 | Rocket League Showdown #47          |        2 | Iberia Wolves      | Iron Eclipse         | 2025-04-20 21:29:00+00
+     1062 | League of Legends Clash #46         |        3 | Lion City Titans   | Rio Outlaws          | 2025-04-19 04:43:00+00
+     1056 | League of Legends Clash #46         |        2 | Seoul Falcons      | Lion City Titans     | 2025-04-18 19:22:00+00
+     1036 | League of Legends Clash #46         |        1 | Black Rangers      | Golden Vortex        | 2025-04-18 10:29:00+00
+     1011 | Dota 2 Clash #44                    |        2 | Jakarta Havoc      | Seoul Valkyrie       | 2025-04-14 21:57:00+00
+     1006 | Dota 2 Clash #44                    |        2 | Team Cyclone       | Royal Havoc          | 2025-04-14 21:15:00+00
+      993 | Dota 2 Clash #44                    |        1 | Golden Shoguns     | Jakarta Cyclone      | 2025-04-14 12:33:00+00
+      982 | League of Legends Clash #43         |        1 | Dubai Vipers       | Rio Hydra            | 2025-04-11 13:37:00+00
+      934 | League of Legends Clash #41         |        1 | Manila Titans      | Neon Ember           | 2025-04-07 10:32:00+00
+      937 | League of Legends Clash #41         |        1 | Royal Spectre      | Royal Outlaws        | 2025-04-07 10:21:00+00
+      928 | Counter-Strike 2 Invitational #40   |        4 | Black Ember        | Rio Ember            | 2025-04-06 05:55:00+00
+      887 | Dota 2 Open #36                     |        1 | Crimson Sentinels  | Silent Falcons       | 2025-03-25 10:34:00+00
+      880 | Rocket League Open #35              |        3 | Royal Outlaws      | Team Zenith          | 2025-03-24 04:22:00+00
+      822 | Counter-Strike 2 Clash #33          |        2 | Storm Titans       | Bangkok Comets       | 2025-03-18 21:56:00+00
+      795 | League of Legends Masters #32       |        1 | Rio Hydra          | Royal Vipers         | 2025-03-16 11:06:00+00
+      796 | League of Legends Masters #32       |        1 | Manila Raptors     | Royal Spectre        | 2025-03-16 11:06:00+00
+      745 | League of Legends Showdown #30      |        1 | Golden Titans      | Team Valkyrie        | 2025-03-11 11:53:00+00
+      754 | League of Legends Showdown #30      |        1 | Black Vipers       | Lion City Gladiators | 2025-03-11 11:32:00+00
+      737 | Counter-Strike 2 Invitational #29   |        3 | Nordic Apex        | Lion City Phoenix    | 2025-03-10 23:18:00+00
+      710 | Rocket League Series #28            |        1 | Iberia Ember       | Saigon Dynasty       | 2025-03-07 09:37:00+00
+      694 | League of Legends Open #26          |        2 | Silent Titans      | Manila Wolves        | 2025-03-02 20:41:00+00
+      686 | League of Legends Open #26          |        1 | Tokyo Outlaws      | Dubai Frostbite      | 2025-03-02 12:55:00+00
+      582 | Rocket League Series #22            |        2 | Team Ronin         | Rio Dragons          | 2025-02-21 21:34:00+00
+      563 | Rocket League Series #22            |        1 | Silent Wolves      | Rio Vipers           | 2025-02-21 10:37:00+00
+      568 | Rocket League Series #22            |        1 | Iron Kraken        | Tokyo Dragons        | 2025-02-21 09:49:00+00
+      521 | Rocket League Cup #21               |        1 | Bangkok Ronin      | Tokyo Dragons        | 2025-02-19 11:35:00+00
+      513 | Rocket League Cup #21               |        1 | Iberia Kraken      | Rio Rangers          | 2025-02-19 11:04:00+00
+      524 | Rocket League Cup #21               |        1 | Golden Havoc       | Team Phoenix         | 2025-02-19 10:29:00+00
+      482 | League of Legends Masters #20       |        1 | Iberia Blitz       | Crimson Cyclone      | 2025-02-16 15:14:00+00
+      452 | Counter-Strike 2 Clash #17          |        1 | Iron Comets        | Iberia Kraken        | 2025-02-10 10:54:00+00
+      446 | League of Legends Invitational #16  |        4 | Iron Phoenix       | Golden Raptors       | 2025-02-09 14:34:00+00
+      410 | League of Legends Cup #14           |        4 | Iron Cyclone       | Rio Hydra            | 2025-02-05 08:14:00+00
+      397 | League of Legends Cup #14           |        1 | Bangkok Outlaws    | Iron Cyclone         | 2025-02-04 15:41:00+00
+      390 | League of Legends Masters #13       |        2 | Golden Outlaws     | Royal Outlaws        | 2025-01-31 17:33:00+00
+      358 | Dota 2 Clash #10                    |        6 | Dubai Vortex       | Saigon Nova          | 2025-01-28 03:06:00+00
+      320 | Dota 2 Clash #10                    |        1 | Team Dynasty       | Rio Cyclone          | 2025-01-25 14:29:00+00
+      119 | Rocket League Masters #5            |        1 | Silent Hydra       | Lion City Cyclone    | 2025-01-14 12:04:00+00
+       99 | Rocket League Masters #5            |        1 | Rio Rangers        | Saigon Dynasty       | 2025-01-14 11:42:00+00
+      103 | Rocket League Masters #5            |        1 | Seoul Inferno      | Seoul Dragons        | 2025-01-14 11:37:00+00
+       45 | League of Legends Showdown #2       |        4 | Dubai Frostbite    | Iron Blitz           | 2025-01-08 16:28:00+00
+(203 rows)
+
+ forfeits | valid 
+----------+-------
+      203 |   203
+(1 row)
+
+       game        | matches | avg_minutes | median_minutes 
+-------------------+---------+-------------+----------------
+ Counter-Strike 2  |    1248 |       127.6 |          125.9
+ Dota 2            |    1153 |       117.2 |          116.0
+ Valorant          |    1202 |       107.2 |          105.8
+ League of Legends |    1502 |        86.9 |           85.9
+ Rocket League     |    1500 |        40.7 |           40.4
+(5 rows)
+
+ bad_durations 
+---------------
+             0
+(1 row)
+
+                name                |       game        | bracket_size |     scheduled_end      |       actual_end       | overrun  
+------------------------------------+-------------------+--------------+------------------------+------------------------+----------
+ Counter-Strike 2 Cup #279          | Counter-Strike 2  |           64 | 2026-10-12 11:00:00+00 | 2026-10-13 00:17:53+00 | 13:17:53
+ League of Legends Masters #107     | League of Legends |           64 | 2025-09-08 10:00:00+00 | 2025-09-08 22:37:27+00 | 12:37:27
+ Rocket League Open #70             | Rocket League     |           64 | 2025-06-15 09:00:00+00 | 2025-06-15 21:05:32+00 | 12:05:32
+ Valorant Masters #72               | Valorant          |           64 | 2025-06-21 09:00:00+00 | 2025-06-21 20:57:56+00 | 11:57:56
+ Rocket League Series #8            | Rocket League     |           64 | 2025-01-24 09:00:00+00 | 2025-01-24 20:40:38+00 | 11:40:38
+ Valorant Masters #82               | Valorant          |           64 | 2025-07-13 11:00:00+00 | 2025-07-13 22:22:28+00 | 11:22:28
+ Rocket League Masters #5           | Rocket League     |           64 | 2025-01-17 10:00:00+00 | 2025-01-17 21:09:20+00 | 11:09:20
+ Dota 2 Series #155                 | Dota 2            |           32 | 2025-12-27 11:00:00+00 | 2025-12-27 19:30:14+00 | 08:30:14
+ Counter-Strike 2 Series #124       | Counter-Strike 2  |           32 | 2025-10-17 10:00:00+00 | 2025-10-17 18:13:47+00 | 08:13:47
+ Counter-Strike 2 Showdown #189     | Counter-Strike 2  |           32 | 2026-03-17 10:00:00+00 | 2026-03-17 17:42:31+00 | 07:42:31
+ League of Legends Invitational #97 | League of Legends |           32 | 2025-08-16 13:00:00+00 | 2025-08-16 20:23:42+00 | 07:23:42
+ League of Legends Series #100      | League of Legends |           32 | 2025-08-23 13:00:00+00 | 2025-08-23 20:23:29+00 | 07:23:29
+ Valorant Clash #192                | Valorant          |           32 | 2026-03-23 08:00:00+00 | 2026-03-23 15:06:05+00 | 07:06:05
+ Dota 2 Cup #83                     | Dota 2            |           32 | 2025-07-14 10:00:00+00 | 2025-07-14 16:16:06+00 | 06:16:06
+ Rocket League Open #242            | Rocket League     |           32 | 2026-07-17 09:00:00+00 | 2026-07-17 15:08:53+00 | 06:08:53
+ Rocket League Clash #165           | Rocket League     |           32 | 2026-01-20 13:00:00+00 | 2026-01-20 19:02:40+00 | 06:02:40
+ Counter-Strike 2 Cup #293          | Counter-Strike 2  |           16 | 2026-11-11 13:00:00+00 | 2026-11-11 18:41:22+00 | 05:41:22
+ Valorant Open #18                  | Valorant          |           16 | 2025-02-14 10:00:00+00 | 2025-02-14 15:38:15+00 | 05:38:15
+ Valorant Cup #84                   | Valorant          |           16 | 2025-07-15 08:00:00+00 | 2025-07-15 13:36:50+00 | 05:36:50
+ Dota 2 Clash #297                  | Dota 2            |           16 | 2026-11-19 11:00:00+00 | 2026-11-19 16:07:46+00 | 05:07:46
+ Dota 2 Series #4                   | Dota 2            |           16 | 2025-01-11 08:00:00+00 | 2025-01-11 12:57:56+00 | 04:57:56
+ Valorant Masters #277              | Valorant          |           16 | 2026-10-05 09:00:00+00 | 2026-10-05 13:56:17+00 | 04:56:17
+ Dota 2 Cup #125                    | Dota 2            |           16 | 2025-10-18 09:00:00+00 | 2025-10-18 13:52:37+00 | 04:52:37
+ Dota 2 Open #109                   | Dota 2            |           16 | 2025-09-11 11:00:00+00 | 2025-09-11 15:38:55+00 | 04:38:55
+ League of Legends Clash #187       | League of Legends |           16 | 2026-03-10 13:00:00+00 | 2026-03-10 17:24:36+00 | 04:24:36
+ League of Legends Masters #76      | League of Legends |           16 | 2025-06-27 10:00:00+00 | 2025-06-27 14:13:31+00 | 04:13:31
+ Counter-Strike 2 Open #144         | Counter-Strike 2  |           16 | 2025-12-01 08:00:00+00 | 2025-12-01 12:13:11+00 | 04:13:11
+ Valorant Masters #143              | Valorant          |           16 | 2025-11-29 08:00:00+00 | 2025-11-29 12:02:14+00 | 04:02:14
+ Valorant Showdown #253             | Valorant          |           16 | 2026-08-11 13:00:00+00 | 2026-08-11 16:47:37+00 | 03:47:37
+ Dota 2 Clash #234                  | Dota 2            |           16 | 2026-06-27 11:00:00+00 | 2026-06-27 14:37:39+00 | 03:37:39
+ League of Legends Series #182      | League of Legends |           16 | 2026-02-27 08:00:00+00 | 2026-02-27 11:22:48+00 | 03:22:48
+ League of Legends Clash #43        | League of Legends |           16 | 2025-04-12 11:00:00+00 | 2025-04-12 14:20:22+00 | 03:20:22
+ Rocket League Clash #251           | Rocket League     |           16 | 2026-08-06 13:00:00+00 | 2026-08-06 15:58:30+00 | 02:58:30
+ Rocket League Showdown #145        | Rocket League     |           16 | 2025-12-04 11:00:00+00 | 2025-12-04 13:51:29+00 | 02:51:29
+ Rocket League Masters #206         | Rocket League     |           16 | 2026-04-23 09:00:00+00 | 2026-04-23 11:44:13+00 | 02:44:13
+ Rocket League Clash #113           | Rocket League     |           16 | 2025-09-20 09:00:00+00 | 2025-09-20 11:38:57+00 | 02:38:57
+ Counter-Strike 2 Cup #103          | Counter-Strike 2  |            8 | 2025-08-28 13:00:00+00 | 2025-08-28 14:53:46+00 | 01:53:46
+ Valorant Clash #202                | Valorant          |            8 | 2026-04-15 09:00:00+00 | 2026-04-15 10:46:39+00 | 01:46:39
+ Counter-Strike 2 Showdown #255     | Counter-Strike 2  |            8 | 2026-08-15 11:00:00+00 | 2026-08-15 12:27:02+00 | 01:27:02
+ League of Legends Open #135        | League of Legends |            8 | 2025-11-11 11:00:00+00 | 2025-11-11 12:22:56+00 | 01:22:56
+ League of Legends Series #60       | League of Legends |            8 | 2025-05-22 09:00:00+00 | 2025-05-22 10:05:07+00 | 01:05:07
+ Dota 2 Open #197                   | Dota 2            |            8 | 2026-04-03 10:00:00+00 | 2026-04-03 10:57:37+00 | 00:57:37
+ Counter-Strike 2 Open #38          | Counter-Strike 2  |            8 | 2025-04-01 11:00:00+00 | 2025-04-01 11:52:08+00 | 00:52:08
+ Rocket League Invitational #163    | Rocket League     |            8 | 2026-01-15 11:00:00+00 | 2026-01-15 11:43:55+00 | 00:43:55
+ Rocket League Clash #15            | Rocket League     |            8 | 2025-02-07 11:00:00+00 | 2025-02-07 11:26:37+00 | 00:26:37
+ Dota 2 Masters #263                | Dota 2            |           16 | 2026-09-02 13:00:00+00 | 2026-09-02 13:03:33+00 | 00:03:33
+(46 rows)
+
+ over_schedule | completed | pct  
+---------------+-----------+------
+            46 |       298 | 15.4
+(1 row)
+

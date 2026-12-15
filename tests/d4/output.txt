@@ -1,0 +1,119 @@
+# D4 two-session test (local PostgreSQL 16, data from sql/seed.sql)
+
+## SAFE: submit_result() with SELECT ... FOR UPDATE
+
+### Session A (captain of Team Zenith, player 1553), started first
+SET
+BEGIN
+SET
+ set_config 
+------------
+ 1553
+(1 row)
+
+ a_submits_at |           a_result            
+--------------+-------------------------------
+ 18:39:29.27  | waiting for the other captain
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ a_commits_at 
+--------------
+ 18:39:34.278
+(1 row)
+
+COMMIT
+
+### Session B (captain of Iron Dynasty, player 1649), started 1.5 s later
+SET
+BEGIN
+SET
+ set_config 
+------------
+ 1649
+(1 row)
+
+ b_submits_at 
+--------------
+ 18:39:30.764
+(1 row)
+
+               b_result                | b_returns_at 
+---------------------------------------+--------------
+ confirmed: team 261 beat team 285 3-1 | 18:39:34.283
+(1 row)
+
+COMMIT
+
+### Verify
+SET
+--- the match: completed once, Team Zenith won 3-1
+ match_id |  status   |   winner    | result_confirmed_at 
+----------+-----------+-------------+---------------------
+     6809 | completed | Team Zenith | 18:39:31
+(1 row)
+
+     name     | score 
+--------------+-------
+ Team Zenith  |     3
+ Iron Dynasty |     1
+(2 rows)
+
+--- both claims stored, one per team
+ team_id | submitted_by | own_score | opponent_score 
+---------+--------------+-----------+----------------
+     261 |         1553 |         3 |              1
+     285 |         1649 |         1 |              3
+(2 rows)
+
+--- records: Zenith was 40-29, Dynasty 16-22 -> expect 41-29 and 16-23 (counted once)
+     name     | wins | losses 
+--------------+------+--------
+ Team Zenith  |   41 |     29
+ Iron Dynasty |   16 |     23
+(2 rows)
+
+--- winner advanced exactly once, into the top side of match 6812
+ match_id | side | team_id 
+----------+------+---------
+     6812 | top  |     261
+(1 row)
+
+--- a third submission (retry / double click) is rejected
+BEGIN
+SET
+ set_config 
+------------
+ 1553
+(1 row)
+
+psql:tests/d4/verify.sql:17: ERROR:  match 6809 is completed, not open for results
+CONTEXT:  PL/pgSQL function submit_result(integer,smallint,smallint) line 28 at RAISE
+ROLLBACK
+
+## NAIVE: naive_submit_result() without a lock, two sessions at the same moment
+
+### Session 1
+SET
+   started    | result  |   finished   
+--------------+---------+--------------
+ 18:39:51.631 | applied | 18:39:52.637
+(1 row)
+
+### Session 2
+SET
+   started    | result  |   finished   
+--------------+---------+--------------
+ 18:39:51.631 | applied | 18:39:52.639
+(1 row)
+
+
+### Records after both (expected 42-21 and 30-31 for ONE match)
+ Saigon Dynasty   | 43 | 21
+ Lion City Vortex | 30 | 32
+
+Both sessions read status 'scheduled' before either wrote, so both applied the result: the match was counted twice. Restored afterwards with naive_restore.sql.

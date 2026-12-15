@@ -1,0 +1,69 @@
+--- 0. As the owner (no RLS for owners): both claims for match 6810 exist
+ team_id | submitted_by | own_score | opponent_score 
+---------+--------------+-----------+----------------
+     271 |         1593 |         2 |              0
+     272 |         1597 |         2 |              1
+(2 rows)
+
+--- 1. RLS: the top captain sees ONLY their own claim for the unconfirmed match (expect 1 row)
+
+ team_id | submitted_by | own_score | opponent_score 
+---------+--------------+-----------+----------------
+     272 |         1597 |         2 |              1
+
+--- 2. RLS: the bottom captain sees ONLY their own claim (expect 1 row, the other one)
+
+ team_id | submitted_by | own_score | opponent_score 
+---------+--------------+-----------+----------------
+     271 |         1593 |         2 |              0
+
+--- 3. RLS: a random viewer (not a captain) sees no claims for it (expect 0 rows)
+
+ visible_claims 
+----------------
+              0
+
+    ... but claims of CONFIRMED matches are public (expect 2 for match 1)
+ visible_claims 
+----------------
+              2
+
+--- 4. RLS: a player sees only their OWN prize shares (expect distinct_players = 1)
+
+ my_shares | distinct_players | my_prize_usd 
+-----------+------------------+--------------
+        21 |                1 |     26541.57
+
+--- 5. The analyst sees all shares (reports, Q5)
+ all_shares | distinct_players 
+------------+------------------
+       6632 |             1718
+
+--- 6. Column privilege: the app cannot read players.real_name (expect permission denied)
+psql:tests/security_tests.sql:59: ERROR:  permission denied for table players
+    ... but it can read the public columns
+ player_id | handle | country_code 
+-----------+--------+--------------
+         1 | Tektor | SG
+         2 | Tekmor | BR
+(2 rows)
+
+--- 7. The app cannot write results directly (expect permission denied)
+psql:tests/security_tests.sql:70: ERROR:  permission denied for table team_records
+psql:tests/security_tests.sql:75: ERROR:  permission denied for table result_submissions
+--- 8. The analyst is read-only (expect permission denied)
+psql:tests/security_tests.sql:81: ERROR:  permission denied for table matches
+--- 9. A non-captain cannot submit a result through the function (expect: not the captain)
+
+psql:tests/security_tests.sql:88: ERROR:  player 1 is not the captain of a team in match 6811
+--- 10. Without a signed-in player the function refuses (expect: not signed in)
+psql:tests/security_tests.sql:94: ERROR:  not signed in
+--- 11. Injection attempt in the player id is just a failed cast, never SQL (expect: invalid input)
+---------------------------
+ 1; DROP TABLE matches; --
+
+psql:tests/security_tests.sql:101: ERROR:  invalid input syntax for type integer: "1; DROP TABLE matches; --"
+ matches_still_there 
+---------------------
+                6813
+

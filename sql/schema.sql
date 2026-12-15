@@ -112,74 +112,93 @@ CREATE TABLE registrations (
 -- ---------------------------------------------------------------------
 -- Matches: the bracket
 -- ---------------------------------------------------------------------
--- Round 1 has bracket_size/2 matches; the final is the last round.
--- next_match_id + next_slot say where the winner goes (slot 1 = team1, slot 2 = team2).
--- team1_id/team2_id stay NULL until the earlier match is decided.
+-- One row per match. Round 1 has bracket_size/2 matches; the final is the last round.
+-- The two teams of a match are rows in match_teams (one per side), not numbered columns.
+-- next_match_id + next_side say where the winner goes in the next round.
 CREATE TABLE matches (
     match_id             integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     tournament_id        integer     NOT NULL REFERENCES tournaments,
     round_no             smallint    NOT NULL CHECK (round_no BETWEEN 1 AND 6),
     position             smallint    NOT NULL CHECK (position >= 1),
-    team1_id             integer,
-    team2_id             integer,
-    next_match_id        integer     REFERENCES matches,
-    next_slot            smallint    CHECK (next_slot IN (1, 2)),
+    next_match_id        integer,
+    next_side            text        CHECK (next_side IN ('top', 'bottom')),
     status               text        NOT NULL DEFAULT 'pending'
-                         CHECK (status IN ('pending', 'scheduled', 'live', 'completed', 'forfeit')),
+                         CHECK (status IN ('pending', 'scheduled', 'live', 'disputed',
+                                           'completed', 'forfeit')),
     scheduled_at         timestamptz,
     started_at           timestamptz,
     ended_at             timestamptz,
-    team1_score          smallint    CHECK (team1_score >= 0),
-    team2_score          smallint    CHECK (team2_score >= 0),
     winner_team_id       integer,
     forfeit_team_id      integer,
     result_confirmed_at  timestamptz,
 
-    UNIQUE (tournament_id, round_no, position),      -- one match per bracket cell
-    CONSTRAINT one_feeder_per_slot UNIQUE (next_match_id, next_slot),   -- rule 2: each slot is fed by exactly one match
-    CHECK ((next_match_id IS NULL) = (next_slot IS NULL)),
-
-    -- Teams must be registered in THIS tournament.
-    FOREIGN KEY (tournament_id, team1_id)       REFERENCES registrations (tournament_id, team_id),
-    FOREIGN KEY (tournament_id, team2_id)       REFERENCES registrations (tournament_id, team_id),
-    FOREIGN KEY (tournament_id, winner_team_id) REFERENCES registrations (tournament_id, team_id),
-
-    -- Rule 3: different teams; the winner and the forfeiting team are one of them.
-    CONSTRAINT different_teams    CHECK (team1_id <> team2_id),
-    CONSTRAINT winner_in_match    CHECK (winner_team_id IS NULL OR winner_team_id IN (team1_id, team2_id)),
-    CONSTRAINT forfeit_team_valid CHECK (forfeit_team_id IS NULL OR (forfeit_team_id IN (team1_id, team2_id)
-                                                          AND forfeit_team_id <> winner_team_id)),
+    UNIQUE (tournament_id, round_no, position),        -- one match per bracket cell
+    UNIQUE (match_id, tournament_id),                   -- target for match_teams' composite FK
+    CONSTRAINT one_feeder_per_side UNIQUE (next_match_id, next_side),   -- rule 2
+    CHECK ((next_match_id IS NULL) = (next_side IS NULL)),
+    -- The next match must be in the same tournament (deferred: the generator inserts in any order).
+    FOREIGN KEY (next_match_id, tournament_id) REFERENCES matches (match_id, tournament_id)
+        DEFERRABLE INITIALLY DEFERRED,
 
     -- A finished match has a winner, an end time and a confirmation time; an open match has none.
     CONSTRAINT finished_has_result CHECK ((status IN ('completed', 'forfeit'))
            = (winner_team_id IS NOT NULL AND ended_at IS NOT NULL AND result_confirmed_at IS NOT NULL)),
     CONSTRAINT forfeit_status     CHECK ((status = 'forfeit') = (forfeit_team_id IS NOT NULL)),
-    CONSTRAINT teams_known        CHECK (status = 'pending' OR (team1_id IS NOT NULL AND team2_id IS NOT NULL)),
-    CONSTRAINT completed_has_score CHECK (status <> 'completed' OR (team1_score IS NOT NULL AND team2_score IS NOT NULL
-                                     AND team1_score <> team2_score)),
+    CONSTRAINT forfeit_not_winner CHECK (forfeit_team_id <> winner_team_id),
     CONSTRAINT valid_times        CHECK (ended_at IS NULL OR (started_at IS NOT NULL AND ended_at > started_at))
 );
 
+-- The two sides of a match. A side is filled when that team is known
+-- (round 1 at the draw, later rounds when the earlier match is decided).
+CREATE TABLE match_teams (
+    match_id       integer  NOT NULL,
+    side           text     NOT NULL CHECK (side IN ('top', 'bottom')),
+    tournament_id  integer  NOT NULL,
+    team_id        integer  NOT NULL,
+    score          smallint CHECK (score >= 0),                 -- NULL until the result is in
+    PRIMARY KEY (match_id, side),                               -- at most one team per side → at most 2 teams
+    CONSTRAINT different_teams UNIQUE (match_id, team_id),      -- rule 3: a team can't play itself
+    -- The match row and the tournament must agree.
+    FOREIGN KEY (match_id, tournament_id) REFERENCES matches (match_id, tournament_id)
+        ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED,
+    -- Rule 3b: only teams registered in THIS tournament can play in it.
+    FOREIGN KEY (tournament_id, team_id) REFERENCES registrations (tournament_id, team_id)
+);
+
+-- Rule 3: the winner and the forfeiting team must be one of the match's own teams.
+-- (Added after match_teams exists; deferred so a match, its teams and its result can be
+--  inserted in one transaction in any order.)
+ALTER TABLE matches
+    ADD CONSTRAINT winner_in_match FOREIGN KEY (match_id, winner_team_id)
+        REFERENCES match_teams (match_id, team_id) DEFERRABLE INITIALLY DEFERRED,
+    ADD CONSTRAINT forfeit_team_in_match FOREIGN KEY (match_id, forfeit_team_id)
+        REFERENCES match_teams (match_id, team_id) DEFERRABLE INITIALLY DEFERRED;
+
 -- Who actually played each match, for which team (keeps history correct after transfers).
 CREATE TABLE match_players (
-    match_id   integer NOT NULL REFERENCES matches ON DELETE CASCADE,
+    match_id   integer NOT NULL,
     player_id  integer NOT NULL REFERENCES players,
-    team_id    integer NOT NULL REFERENCES teams,
-    PRIMARY KEY (match_id, player_id)                 -- a player plays once per match
+    team_id    integer NOT NULL,
+    PRIMARY KEY (match_id, player_id),                 -- a player plays once per match
+    -- The player's team must be one of the two teams in this match.
+    FOREIGN KEY (match_id, team_id) REFERENCES match_teams (match_id, team_id)
+        ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED
 );
 
 -- Every captain's submitted result, kept for disputes (both captains submit).
+-- Scores are from the submitting team's point of view.
 CREATE TABLE result_submissions (
     submission_id    integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    match_id         integer     NOT NULL REFERENCES matches,
-    team_id          integer     NOT NULL REFERENCES teams,     -- the submitting captain's team
+    match_id         integer     NOT NULL,
+    team_id          integer     NOT NULL,                       -- the submitting captain's team
     submitted_by     integer     NOT NULL REFERENCES players,
-    winner_team_id   integer     NOT NULL REFERENCES teams,
-    team1_score      smallint    NOT NULL CHECK (team1_score >= 0),
-    team2_score      smallint    NOT NULL CHECK (team2_score >= 0),
-    is_forfeit       boolean     NOT NULL DEFAULT false,
+    own_score        smallint    NOT NULL CHECK (own_score >= 0),
+    opponent_score   smallint    NOT NULL CHECK (opponent_score >= 0),
     submitted_at     timestamptz NOT NULL DEFAULT now(),
-    UNIQUE (match_id, team_id)                        -- one submission per team per match
+    CONSTRAINT no_draws CHECK (own_score <> opponent_score),     -- elimination has no draws
+    CONSTRAINT one_submission_per_team UNIQUE (match_id, team_id),
+    -- Only a team that is in the match can submit for it.
+    FOREIGN KEY (match_id, team_id) REFERENCES match_teams (match_id, team_id)
 );
 
 -- ---------------------------------------------------------------------
@@ -247,11 +266,9 @@ CREATE CONSTRAINT TRIGGER payout_total_matches_shares
     FOR EACH ROW EXECUTE FUNCTION check_payout_shares();
 
 -- ---------------------------------------------------------------------
--- Indexes that every foreign key lookup needs (query-specific indexes are added in D3)
+-- Indexes for foreign keys that are looked up from the "other side".
+-- Indexes added because of the 8 queries are in sql/indexes.sql (D3, with EXPLAIN before/after).
 -- ---------------------------------------------------------------------
 CREATE INDEX ON team_memberships (team_id);
 CREATE INDEX ON registrations (team_id);
-CREATE INDEX ON match_players (player_id);
-CREATE INDEX ON result_submissions (match_id);
 CREATE INDEX ON prize_payouts (team_id);
-CREATE INDEX ON prize_payout_shares (player_id);

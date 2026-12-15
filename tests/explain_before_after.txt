@@ -1,0 +1,173 @@
+SET
+SET
+DROP INDEX
+ANALYZE
+=================== BEFORE (no query indexes) ===================
+--- Q2: match history of player Kymorbel
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Sort (actual time=6.647..6.653 rows=47 loops=1)
+   Sort Key: m.started_at
+   Sort Method: quicksort  Memory: 28kB
+   ->  Nested Loop (actual time=0.096..6.632 rows=47 loops=1)
+         ->  Nested Loop (actual time=0.091..6.583 rows=47 loops=1)
+               Join Filter: (m.match_id = opp_mt.match_id)
+               ->  Nested Loop (actual time=0.088..6.496 rows=47 loops=1)
+                     ->  Nested Loop (actual time=0.086..6.459 rows=47 loops=1)
+                           ->  Hash Join (actual time=0.081..6.355 rows=47 loops=1)
+                                 Hash Cond: (mp.player_id = p.player_id)
+                                 ->  Seq Scan on match_players mp (actual time=0.004..3.121 rows=60062 loops=1)
+                                 ->  Hash (actual time=0.015..0.015 rows=1 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                       ->  Index Scan using players_handle_key on players p (actual time=0.011..0.012 rows=1 loops=1)
+                                             Index Cond: (handle = 'Kymorbel'::text)
+                           ->  Index Scan using matches_match_id_tournament_id_key on matches m (actual time=0.002..0.002 rows=1 loops=47)
+                                 Index Cond: (match_id = mp.match_id)
+                                 Filter: (status = 'completed'::text)
+                     ->  Index Scan using teams_team_id_game_id_key on teams own (actual time=0.000..0.000 rows=1 loops=47)
+                           Index Cond: (team_id = mp.team_id)
+               ->  Index Only Scan using different_teams on match_teams opp_mt (actual time=0.001..0.001 rows=1 loops=47)
+                     Index Cond: (match_id = mp.match_id)
+                     Filter: (team_id <> mp.team_id)
+                     Rows Removed by Filter: 1
+                     Heap Fetches: 0
+         ->  Index Scan using teams_team_id_game_id_key on teams opp (actual time=0.001..0.001 rows=1 loops=47)
+               Index Cond: (team_id = opp_mt.team_id)
+ Planning Time: 1.094 ms
+ Execution Time: 6.724 ms
+(29 rows)
+
+--- Q3: top 10 teams by win rate for one game (Valorant)
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=4.052..4.056 rows=10 loops=1)
+   ->  Sort (actual time=4.050..4.053 rows=10 loops=1)
+         Sort Key: (((count(*) FILTER (WHERE (m.winner_team_id = mt.team_id)))::numeric / (count(*))::numeric)) DESC
+         Sort Method: top-N heapsort  Memory: 27kB
+         ->  HashAggregate (actual time=3.999..4.020 rows=62 loops=1)
+               Group Key: t.team_id
+               Filter: (count(*) >= 20)
+               Batches: 1  Memory Usage: 24kB
+               Rows Removed by Filter: 2
+               ->  Hash Join (actual time=2.172..3.606 rows=2482 loops=1)
+                     Hash Cond: (m.match_id = mt.match_id)
+                     ->  Seq Scan on matches m (actual time=0.006..0.826 rows=6808 loops=1)
+                           Filter: (status = ANY ('{completed,forfeit}'::text[]))
+                           Rows Removed by Filter: 5
+                     ->  Hash (actual time=2.096..2.098 rows=2482 loops=1)
+                           Buckets: 4096  Batches: 1  Memory Usage: 176kB
+                           ->  Hash Join (actual time=0.119..1.814 rows=2482 loops=1)
+                                 Hash Cond: (mt.team_id = t.team_id)
+                                 ->  Seq Scan on match_teams mt (actual time=0.002..0.755 rows=13622 loops=1)
+                                 ->  Hash (actual time=0.031..0.032 rows=64 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                                       ->  Seq Scan on teams t (actual time=0.004..0.021 rows=64 loops=1)
+                                             Filter: (game_id = 1)
+                                             Rows Removed by Filter: 256
+ Planning Time: 0.464 ms
+ Execution Time: 4.094 ms
+(26 rows)
+
+--- Q6: forfeits, newest first
+                               QUERY PLAN                                
+-------------------------------------------------------------------------
+ Sort (actual time=0.596..0.605 rows=203 loops=1)
+   Sort Key: ended_at DESC
+   Sort Method: quicksort  Memory: 34kB
+   ->  Seq Scan on matches m (actual time=0.007..0.565 rows=203 loops=1)
+         Filter: (status = 'forfeit'::text)
+         Rows Removed by Filter: 6610
+ Planning Time: 0.081 ms
+ Execution Time: 0.620 ms
+(8 rows)
+
+SET
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+CREATE INDEX
+ANALYZE
+=================== AFTER sql/indexes.sql ===================
+--- Q2: match history of player Kymorbel
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Sort (actual time=0.477..0.480 rows=47 loops=1)
+   Sort Key: m.started_at
+   Sort Method: quicksort  Memory: 28kB
+   ->  Nested Loop (actual time=0.064..0.459 rows=47 loops=1)
+         ->  Nested Loop (actual time=0.059..0.409 rows=47 loops=1)
+               Join Filter: (m.match_id = opp_mt.match_id)
+               ->  Nested Loop (actual time=0.054..0.307 rows=47 loops=1)
+                     ->  Nested Loop (actual time=0.050..0.256 rows=47 loops=1)
+                           ->  Nested Loop (actual time=0.044..0.096 rows=47 loops=1)
+                                 ->  Index Scan using players_handle_key on players p (actual time=0.012..0.013 rows=1 loops=1)
+                                       Index Cond: (handle = 'Kymorbel'::text)
+                                 ->  Bitmap Heap Scan on match_players mp (actual time=0.029..0.074 rows=47 loops=1)
+                                       Recheck Cond: (p.player_id = player_id)
+                                       Heap Blocks: exact=27
+                                       ->  Bitmap Index Scan on match_players_player_idx (actual time=0.019..0.019 rows=47 loops=1)
+                                             Index Cond: (player_id = p.player_id)
+                           ->  Index Scan using matches_match_id_tournament_id_key on matches m (actual time=0.003..0.003 rows=1 loops=47)
+                                 Index Cond: (match_id = mp.match_id)
+                                 Filter: (status = 'completed'::text)
+                     ->  Index Scan using teams_team_id_game_id_key on teams own (actual time=0.001..0.001 rows=1 loops=47)
+                           Index Cond: (team_id = mp.team_id)
+               ->  Index Only Scan using different_teams on match_teams opp_mt (actual time=0.002..0.002 rows=1 loops=47)
+                     Index Cond: (match_id = mp.match_id)
+                     Filter: (team_id <> mp.team_id)
+                     Rows Removed by Filter: 1
+                     Heap Fetches: 0
+         ->  Index Scan using teams_team_id_game_id_key on teams opp (actual time=0.001..0.001 rows=1 loops=47)
+               Index Cond: (team_id = opp_mt.team_id)
+ Planning Time: 1.411 ms
+ Execution Time: 0.534 ms
+(30 rows)
+
+--- Q3: top 10 teams by win rate for one game (Valorant)
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=4.886..4.890 rows=10 loops=1)
+   ->  Sort (actual time=4.885..4.888 rows=10 loops=1)
+         Sort Key: (((count(*) FILTER (WHERE (m.winner_team_id = mt.team_id)))::numeric / (count(*))::numeric)) DESC
+         Sort Method: top-N heapsort  Memory: 27kB
+         ->  HashAggregate (actual time=4.837..4.857 rows=62 loops=1)
+               Group Key: t.team_id
+               Filter: (count(*) >= 20)
+               Batches: 1  Memory Usage: 24kB
+               Rows Removed by Filter: 2
+               ->  Hash Join (actual time=2.585..4.450 rows=2482 loops=1)
+                     Hash Cond: (m.match_id = mt.match_id)
+                     ->  Seq Scan on matches m (actual time=0.006..0.974 rows=6808 loops=1)
+                           Filter: (status = ANY ('{completed,forfeit}'::text[]))
+                           Rows Removed by Filter: 5
+                     ->  Hash (actual time=2.496..2.498 rows=2482 loops=1)
+                           Buckets: 4096  Batches: 1  Memory Usage: 176kB
+                           ->  Hash Join (actual time=0.166..2.144 rows=2482 loops=1)
+                                 Hash Cond: (mt.team_id = t.team_id)
+                                 ->  Seq Scan on match_teams mt (actual time=0.002..0.878 rows=13622 loops=1)
+                                 ->  Hash (actual time=0.034..0.035 rows=64 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                                       ->  Seq Scan on teams t (actual time=0.004..0.023 rows=64 loops=1)
+                                             Filter: (game_id = 1)
+                                             Rows Removed by Filter: 256
+ Planning Time: 0.366 ms
+ Execution Time: 4.930 ms
+(26 rows)
+
+--- Q6: forfeits, newest first
+                                          QUERY PLAN                                           
+-----------------------------------------------------------------------------------------------
+ Index Scan using matches_forfeit_idx on matches m (actual time=0.032..0.118 rows=203 loops=1)
+ Planning Time: 0.106 ms
+ Execution Time: 0.132 ms
+(3 rows)
+
+--- index sizes
+          index           |  size  
+--------------------------+--------
+ match_players_player_idx | 456 kB
+ matches_forfeit_idx      | 16 kB
+ match_teams_team_idx     | 112 kB
+(3 rows)
+
+DROP INDEX

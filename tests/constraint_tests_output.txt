@@ -1,24 +1,32 @@
 --- 1. Player in two teams at the same time (expect: one_team_at_a_time)
-psql:tests/constraint_tests.sql:25: ERROR:  conflicting key value violates exclusion constraint "one_team_at_a_time"
+psql:tests/constraint_tests.sql:26: ERROR:  conflicting key value violates exclusion constraint "one_team_at_a_time"
 --- 2. Second captain for the same team at the same time (expect: one_captain_at_a_time)
-psql:tests/constraint_tests.sql:28: ERROR:  conflicting key value violates exclusion constraint "one_captain_at_a_time"
+psql:tests/constraint_tests.sql:29: ERROR:  conflicting key value violates exclusion constraint "one_captain_at_a_time"
 --- 3. Team registered for a tournament of another game (expect: FK violation)
-psql:tests/constraint_tests.sql:31: ERROR:  insert or update on table "registrations" violates foreign key constraint "registrations_tournament_id_game_id_fkey"
+psql:tests/constraint_tests.sql:32: ERROR:  insert or update on table "registrations" violates foreign key constraint "registrations_tournament_id_game_id_fkey"
 --- 4. Same seed twice (expect: unique violation)
 psql:tests/constraint_tests.sql:35: ERROR:  duplicate key value violates unique constraint "registrations_tournament_id_seed_key"
---- 5. Match with the same team on both sides (expect: check violation)
-psql:tests/constraint_tests.sql:38: ERROR:  new row for relation "matches" violates check constraint "different_teams"
---- 6. Match with a team that is not registered (expect: FK violation)
-psql:tests/constraint_tests.sql:41: ERROR:  insert or update on table "matches" violates foreign key constraint "matches_tournament_id_team2_id_fkey"
---- 7. Winner who is not in the match (expect: check violation)
-psql:tests/constraint_tests.sql:46: ERROR:  new row for relation "matches" violates check constraint "winner_in_match"
---- 8. Completed match without a winner (expect: check violation)
-psql:tests/constraint_tests.sql:51: ERROR:  new row for relation "matches" violates check constraint "finished_has_result"
---- 9. Two matches feeding the same slot of a next match (expect: unique violation)
-psql:tests/constraint_tests.sql:56: ERROR:  duplicate key value violates unique constraint "one_feeder_per_slot"
---- 10. Prize shares that do not add up to the payout (expect: error at COMMIT)
-psql:tests/constraint_tests.sql:63: ERROR:  payout 1: shares add up to 300.00 but the payout is 500.00
---- 11. Prize shares that DO add up (expect: success)
+--- 5. The same team on both sides of a match (expect: different_teams)
+psql:tests/constraint_tests.sql:39: ERROR:  duplicate key value violates unique constraint "different_teams"
+--- 6. A third team in a match (expect: primary key violation, only top and bottom exist)
+psql:tests/constraint_tests.sql:42: ERROR:  duplicate key value violates unique constraint "match_teams_pkey"
+--- 7. A team that is not registered in this tournament (expect: FK violation)
+psql:tests/constraint_tests.sql:45: ERROR:  insert or update on table "match_teams" violates foreign key constraint "match_teams_tournament_id_team_id_fkey"
+--- 8. Winner who is not in the match (expect: winner_in_match, checked at COMMIT)
+psql:tests/constraint_tests.sql:52: ERROR:  insert or update on table "matches" violates foreign key constraint "winner_in_match"
+--- 9. Completed match without a winner (expect: finished_has_result)
+psql:tests/constraint_tests.sql:57: ERROR:  new row for relation "matches" violates check constraint "finished_has_result"
+--- 10. Two matches feeding the same side of a next match (expect: one_feeder_per_side)
+psql:tests/constraint_tests.sql:63: ERROR:  duplicate key value violates unique constraint "one_feeder_per_side"
+--- 11. Player listed for a team that is not in the match (expect: FK violation at COMMIT)
+psql:tests/constraint_tests.sql:69: ERROR:  insert or update on table "match_players" violates foreign key constraint "match_players_match_id_team_id_fkey"
+--- 12. Captain submits a draw (expect: no_draws)
+psql:tests/constraint_tests.sql:72: ERROR:  new row for relation "result_submissions" violates check constraint "no_draws"
+--- 13. Same team submits twice (expect: one_submission_per_team)
+psql:tests/constraint_tests.sql:76: ERROR:  duplicate key value violates unique constraint "one_submission_per_team"
+--- 14. Prize shares that do not add up to the payout (expect: error at COMMIT)
+psql:tests/constraint_tests.sql:83: ERROR:  payout 1: shares add up to 300.00 but the payout is 500.00
+--- 15. Prize shares that DO add up (expect: success)
  payout_id | amount_usd | shares 
 -----------+------------+--------
          2 |     500.00 | 500.00
