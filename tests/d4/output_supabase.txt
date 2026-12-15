@@ -1,0 +1,102 @@
+# D4 two-session test on Supabase (PostgreSQL 17.12), 15 Dec 2026
+# Terminal 1 ran tests/d4/session_a.sql; terminal 2 ran tests/d4/session_b.sql while A was still open.
+# Times are UTC (12:17 UTC = 19:17 Bangkok).
+
+## Terminal 1: session A (captain of Team Zenith, player 1553)
+$ psql "$ARENA" -f tests/d4/session_a.sql
+SET
+BEGIN
+SET
+ set_config
+------------
+ 1553
+(1 row)
+
+ a_submits_at |          a_result
+--------------+-----------------------------
+ 12:17:18.111 | waiting for the other captain
+(1 row)
+
+ pg_sleep
+----------
+
+(1 row)
+
+ a_commits_at
+--------------
+ 12:17:23.19
+(1 row)
+
+COMMIT
+
+## Terminal 2: session B (captain of Iron Dynasty, player 1649), started while A held the lock
+postgres=> \i tests/d4/session_b.sql
+SET
+BEGIN
+SET
+ set_config
+------------
+ 1649
+(1 row)
+
+ b_submits_at
+--------------
+ 12:17:19.712
+(1 row)
+
+               b_result                | b_returns_at
+---------------------------------------+--------------
+ confirmed: team 261 beat team 285 3-1 | 12:17:23.282
+(1 row)
+
+COMMIT
+
+## Result: B submitted at 19.712 and was blocked on the match row lock until A committed at 23.190;
+## it returned at 23.282 (waited 3.57 s), saw A's claim and confirmed the result once.
+
+## Terminal 2: verify
+postgres=> \i tests/d4/verify.sql
+SET
+--- the match: completed once, Team Zenith won 3-1
+ match_id |  status   |   winner    | result_confirmed_at
+----------+-----------+-------------+---------------------
+     6809 | completed | Team Zenith | 12:17:20
+(1 row)
+
+     name     | score
+--------------+-------
+ Team Zenith  |     3
+ Iron Dynasty |     1
+(2 rows)
+
+--- both claims stored, one per team
+ team_id | submitted_by | own_score | opponent_score
+---------+--------------+-----------+----------------
+     261 |         1553 |         3 |              1
+     285 |         1649 |         1 |              3
+(2 rows)
+
+--- records: Zenith was 40-29, Dynasty 16-22 -> expect 41-29 and 16-23 (counted once)
+     name     | wins | losses
+--------------+------+--------
+ Team Zenith  |   41 |     29
+ Iron Dynasty |   16 |     23
+(2 rows)
+
+--- winner advanced exactly once, into the top side of match 6812
+ match_id | side | team_id
+----------+------+---------
+     6812 | top  |     261
+(1 row)
+
+--- a third submission (retry / double click) is rejected
+BEGIN
+SET
+ set_config
+------------
+ 1553
+(1 row)
+
+psql:tests/d4/verify.sql:17: ERROR:  match 6809 is completed, not open for results
+CONTEXT:  PL/pgSQL function submit_result(integer,smallint,smallint) line 28 at RAISE
+ROLLBACK

@@ -28,7 +28,7 @@ Organisers run single-elimination tournaments for different games; teams of play
 | D4 | Critical write | `sql/critical_write.sql`, `tests/d4/`, `docs/D4_critical_write.md` |
 | D5 | Architecture decision record | `docs/D5_adr.md` |
 | D6 | AI log | `docs/D6_ai_log.md` |
-| D7 | Slides (10 min) | https://claude.ai/artifact/TmFaCK7BndcuBJrVoxCg6N |
+| D7 | Slides (12, for the 15-min defence) | https://claude.ai/artifact/TmFaCK7BndcuBJrVoxCg6N |
 | + | Security: roles, privileges, RLS | `sql/security.sql`, `tests/security_tests.sql` |
 
 ## Repository layout
